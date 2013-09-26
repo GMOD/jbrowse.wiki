@@ -7,5 +7,5 @@ Documentation on installing and configuring JBrowse is maintained on the main JB
 
 * Deferred and DeferredGenerator
 * Data Stores (JBrowse/Store/*)
-** Feature stores (JBrowse/Store/SeqFeature/*)
+  * Feature stores (JBrowse/Store/SeqFeature/*)
 
