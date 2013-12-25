@@ -5,7 +5,7 @@ Documentation on installing and configuring JBrowse is maintained on the main JB
 
 ## JBrowse Internals Core Concepts
 
-* Deferred and DeferredGenerator
-* Data Stores (JBrowse/Store/*)
+* [Deferred and DeferredGenerator](./Deferred)
+* [Data Stores](./Stores) (JBrowse/Store/*)
   * Feature stores (JBrowse/Store/SeqFeature/*)
-
+* [Tracks](./Tracks)
