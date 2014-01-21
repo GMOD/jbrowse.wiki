@@ -9,3 +9,4 @@ Documentation on installing and configuring JBrowse is maintained on the main JB
 * [Data Stores](wiki/Stores) (JBrowse/Store/*)
   * Feature stores (JBrowse/Store/SeqFeature/*)
 * [Tracks](wiki/Tracks)
+* [Configuration System](wiki/Configuration)
