@@ -103,7 +103,7 @@ JBrowse 1.11.0 introduced support for a new text-based configuration format that
 
 This text configuration format can be used to specify
 
--   general configuration options (i.e. jbrowse.conf [[1](/#General_configuration_options "wikilink")])
+-   general configuration options (i.e. jbrowse.conf [[1](/#general_configuration_options "wikilink")])
 -   track-specific options (i.e. tracks.conf [[2](/#Example_SNPCoverage_Configuration "wikilink")])
 -   standalone files with extra code (i.e. functions.conf [[3](/#Including_external_files_and_functions_in_trackList.json "wikilink")]).
 
