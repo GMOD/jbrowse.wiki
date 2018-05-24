@@ -105,7 +105,7 @@ This text configuration format can be used to specify
 
 -   general configuration options (i.e. jbrowse.conf [1](#general-configuration-options))
 -   track-specific options (i.e. tracks.conf [2](#example-snpcoverage-configuration))
--   standalone files with extra code (i.e. functions.conf [3](#including-external-files-and-functions-in-trackListjson)).
+-   standalone files with extra code (i.e. functions.conf [3](#including-external-files-and-functions-in-tracklistjson)).
 
 The text format has several benefits, including the ability to specify multi-line callbacks. Example:
 
