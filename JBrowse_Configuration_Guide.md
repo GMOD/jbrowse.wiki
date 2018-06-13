@@ -7,9 +7,9 @@ This page provides a comprehensive reference guide for configuring JBrowse. If y
 
 Note: this is a **reference guide**. It is not meant to be read from beginning to end. If this is your first time setting up JBrowse, you probably want to read the [Quick-start tutorial](http://jbrowse.org/code/latest-release/docs/tutorial/index.html) first, and then consult this guide when you need information on specific things you want to do with your JBrowse.
 
-Check out the new [JBrowse FAQ](/JBrowse_FAQ "wikilink") page for more tips on setup and configuration <http://gmod.org/wiki/JBrowse_FAQ>
+Check out the new [JBrowse FAQ](http://gmod.org/wiki/JBrowse_FAQ) page for more tips on setup and configuration.
 
-Also see the [JBrowse Desktop](/JBrowse_Desktop "wikilink") guide here <http://gmod.org/wiki/JBrowse_Desktop>
+Also see the [JBrowse Desktop](http://gmod.org/wiki/JBrowse_Desktop) guide here.
 
 Installation
 ============
@@ -50,9 +50,9 @@ If you need a web server you can add apache2 to the list
 
 4. Visit <http://your.machine.address/jbrowse/index.html?data=sample_data/json/volvox>. If you can see the included Volvox example data, you are ready to configure JBrowse to show your own data! The [Getting Started with JBrowse Tutorial](http://jbrowse.org/code/latest-release/docs/tutorial/) provides a very basic step-by-step guide to formatting your own data, and in-depth configuration reference information can be found on this page.
 
-Note: if there is an error installing the perl pre-requisites, and you get an error in your setup.log such as "/home.local/username/.cpanm/build.log: No such file or directory at /loader/0x10b108f0/App/cpanminus/script.pm line 224."
+Note: if there is an error installing the perl pre-requisites, and you get an error in your setup.log such as `/home.local/username/.cpanm/build.log: No such file or directory at /loader/0x10b108f0/App/cpanminus/script.pm line 224.`
 
-Then you can clear out your users locallib with `rm -rf ~/.cpanm` and re-run setup.sh. Only do this if you are not concerned about your personal cpanm folder in the first place. Otherwise, you can use your system's cpanm to install jbrowse pre-requisites with "cpanm ." inside the jbrowse directory.
+Then you can clear out your users locallib with `rm -rf ~/.cpanm` and re-run setup.sh. Only do this if you are not concerned about your personal cpanm folder in the first place. Otherwise, you can use your system's cpanm to install jbrowse pre-requisites with `cpanm .` inside the jbrowse directory.
 
 Upgrading an Existing JBrowse
 -----------------------------
@@ -74,18 +74,18 @@ The JSON configuration format was the first format supported by JBrowse, and is 
 
 As an example, the trackList.json file might have something like this. Here is an example of a BAM track
 
-`{`
-` "tracks": [`
-`   {`
-`     "urlTemplate" : "volvox-sorted.bam",`
-`     "storeClass"  : "JBrowse/Store/SeqFeature/BAM",`
-`     "type"        : "JBrowse/View/Track/Alignments2",`
-`     "label"       : "BAM_track",`
-`     "key"         : "My BAM track"`
-`     "style": { "color": "red" }`
-`   }`
-` ]`
-`}`
+`{
+ "tracks": [
+   {
+     "urlTemplate" : "volvox-sorted.bam",
+     "storeClass"  : "JBrowse/Store/SeqFeature/BAM",
+     "type"        : "JBrowse/View/Track/Alignments2",
+     "label"       : "BAM_track",
+     "key"         : "My BAM track"
+     "style": { "color": "red" }
+   }
+ ]
+}`
 
 The specifics of this config are not essential, we are specifying an array of tracks in a trackList.json style, and each track is an object that includes some parameters like the urlTemplate to refer to the location of the BAM file on the server relative to the data directory, the color of the features, etc.
 
