@@ -216,7 +216,7 @@ prepare-refseqs.pl
 
 This script is used to format sequence data for use by JBrowse, and must be run before adding other tracks. In addition to formatting the sequence data, this script creates a track called "DNA" that displays the reference sequence. The simplest way to use it is with the --fasta option, which uses a single sequence or set of reference sequences from a [FASTA](/Glossary#FASTA "wikilink") file:
 
-`bin/prepare-refseqs.pl --fasta \<fasta file\> [options]`
+`bin/prepare-refseqs.pl --fasta <fasta file> [options]`
 
 If the file has multiple sequences (e.g. multiple chromosomes), each sequence will become a reference sequence by default. You may switch between these sequences by selecting the sequence of interest via the pull-down menu to the right of the large "zoom in" button.
 
@@ -226,11 +226,11 @@ In addition to reading from a fasta file, prepare-refseqs.pl can read sequences 
 
 Syntax used to import sequences from gff files:
 
-`bin/prepare-refseqs.pl --gff `<gff file with sequence information>` [options]`
+`bin/prepare-refseqs.pl --gff <gff file with sequence information> [options]`
 
 Syntax used to import sequences with a config file:
 
-`bin/prepare-refseqs.pl --conf `<config file that references a database with sequence information>` --[refs|refid] `<reference sequences>` [options]`
+`bin/prepare-refseqs.pl --conf <config file that references a database with sequence information> --[refs|refid] <reference sequences> [options]`
 
 Syntax used to import a indexed fasta(i.e. a fasta file where you run \`samtools faidx yourfile.fa\` which outputs yourfile.fa.fai)
 
@@ -242,9 +242,7 @@ This will copy yourfile.fa and yourfile.fa.fai to the data directory
 |------|-----|
 |fasta, indexed_fasta, twobit, gff, sizes, or conf|Path to the file that JBrowse will use to import sequences. With the fasta and gff options, the sequence information is imported directly from the specified file. With the sizes option, a tab delimited file with chromosome names and lengths is used, but no sequence information is added. With the conf option, the specified config file includes the details necessary to access a database that contains the sequence information. Exactly one of these three options must be used. With indexed_fasta, the samtools faidx yourfile.fa must be run before hand. With twobit, the twobit file will automatically be copied into your data directory.|
 |out|A path to the output directory (default is 'data' in the current directory)|
-|seqdir|The directory where the reference sequences are stored (default:
-
-<output directory>
+|seqdir|The directory where the reference sequences are stored (default: \<output directory\>
 /seq)|
 |noseq|Causes no reference sequence track to be created. This is useful for reducing disk usage.|
 |refs|A comma-delimited list of the names of sequences to be imported as reference sequences. This option (or refid) is required when using the conf option. It is not required when the fasta or gff options are used, but it can be useful with these options, since it can be used to select which sequences JBrowse will import.|
