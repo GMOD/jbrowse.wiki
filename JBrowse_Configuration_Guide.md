@@ -1,4 +1,3 @@
-:images-cdn: http://gmod.org/wiki/
 ---
 title: JBrowse Configuration Guide
 permalink: /JBrowse_Configuration_Guide/
@@ -671,9 +670,8 @@ Feature tracks can be configured to display a context menu of options when a use
 
 This configuration results in a context menu like the one pictured below. For details on what each of the options supported by menu items does, see [Click Configuration Options](#click-configuration-options "wikilink").
 
-image::{images-cdn}/File:Jbrowse_rightclick.png[]
+![The context menu rendered from this example configuration.](http://gmod.org/wiki/File:Jbrowse_rightclick.png)
 
-[]<img src="http://gmod.org/wiki/File:Jbrowse_rightclick.png" width="800px">
 
 [800px|center|thumb|The context menu rendered from this example configuration.](/File:Jbrowse_rightclick.png "wikilink")
 
