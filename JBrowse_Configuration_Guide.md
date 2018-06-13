@@ -381,7 +381,7 @@ Introduced in JBrowse 1.10.0, the new JBrowse CanvasFeatures tracks are faster a
 |`style→featureScale`|Minimum zoom scale (pixels/basepair) for displaying individual features in the track. Not set by default, and overrides the `maxFeatureScreenDensity`.|
 |`maxFeatureScreenDensity`|Maximum density of features to display on the screen. If this is exceeded, will display either feature density histograms (if available), or a "too many features to show" or "too much data to show" message. The units of this number are features per screen width in pixels. Defaults to 0.5. If increased to \~6 then it should pretty much always go away|
 |`glyph`|JS class name of the glyph to use for each feature. By default, it tries to guess for each feature based on its `type` attribute, and uses JBrowse/View/FeatureGlyph/Box if it cannot find something better. Can be a callback with signature (feature), returning a string class name.|
-|`menuTemplate`|Optional menu configuration for right-click menus on features. Can be as large and complicated as you want. See [\#Right-click_Context_Menus](/#Right-click_Context_Menus "wikilink") below. If set to null or false, disables feature right-click menus.|
+|`menuTemplate`|Optional menu configuration for right-click menus on features. Can be as large and complicated as you want. See [Right-click_Context_Menus](#right-click-context-menus "wikilink") below. If set to null or false, disables feature right-click menus.|
 |`style→maxDescriptionLength`|Maximum length, in characters, of long feature descriptions, for glyphs that support them. Default 70.|
 |`style→color`|Basic color of features. Most glyphs interpret this as the fill color of the rectangle they draw. Color syntax is the same as that used for CSS, specified at <http://dev.w3.org/csswg/css-color/>. Default 'goldenrod'.|
 |`style→mouseovercolor`|Color of the overlay drawn on top of features when the mouse hovers over them. Color syntax is the same as that used for CSS, specified at <http://dev.w3.org/csswg/css-color/>. Default rgba(0,0,0,0.3), which is semi-transparent black.|
@@ -427,24 +427,24 @@ And the glyph callback is like:
 `   function( featureObject ) { return 'JBrowse/View/FeatureGlyph/<glyphclassname>'; }`
 
 So, for example, if you wanted to customize a CanvasVariants track to color all homozygous variants blue, and all heterozygous variants red, you could set something like:
-
-`[tracks.myvcf]`
-`...`
-`variantIsHeterozygous = function( feature ) {`
-`    var genotypes = feature.get('genotypes');`
-`    for( var sampleName in genotypes ) {`
-`      try {`
-`          var gtString = genotypes[sampleName].GT.values[0];`
-`          if( ! /^1([\|\/]1)*$/.test( gtString) && ! /^0([\|\/]0)*$/.test( gtString ) )`
-`              return true;`
-`      } catch(e) {}`
-`    }`
-`    return false;`
-`  }`
-`style.color = function( feature, variableName, glyphObject, track ) { `
-`    return track.config.variantIsHeterozygous(feature) ? 'red' : 'blue'; `
-`  }`
-
+```
+[tracks.myvcf]
+...
+variantIsHeterozygous = function( feature ) {
+    var genotypes = feature.get('genotypes');
+    for( var sampleName in genotypes ) {
+      try {
+          var gtString = genotypes[sampleName].GT.values[0];
+          if( ! /^1([\|\/]1)*$/.test( gtString) && ! /^0([\|\/]0)*$/.test( gtString ) )
+              return true;
+      } catch(e) {}
+    }
+    return false;
+  }
+style.color = function( feature, variableName, glyphObject, track ) { 
+    return track.config.variantIsHeterozygous(feature) ? 'red' : 'blue'; 
+  }
+```
 Note: the multiline callbacks are only enabled in the tracks.conf form. See [Text Configuration Format (.conf)](/#Text_Configuration_Format_.28.conf.29 "wikilink") for more considerations about this format.
 
 Generic Track Configuration Options
