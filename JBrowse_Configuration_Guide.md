@@ -674,7 +674,7 @@ This configuration results in a context menu like the one pictured below. For de
 
 <img src="http://gmod.org/mediawiki/images/thumb/f/fe/Jbrowse_rightclick.png/800px-Jbrowse_rightclick.png">
 
-[800px|center|thumb|The context menu rendered from this example configuration.](/File:Jbrowse_rightclick.png "wikilink")
+[800px|center|thumb|The context menu rendered from this example configuration.]()
 
 To add a separator, put the following item in your menuTemplate
 
@@ -707,8 +707,7 @@ Alternatively, if you are using tracks.conf format, you can build a menuTemplate
 ```
 This results in a context menu like the one pictured below.
 
-<img src="http://gmod.org/wiki/File:Menu-customization2.png" width="600px">
-[600px|center|thumb|The context menu with default items included.](/File:Menu-customization2.png "wikilink")
+[600px|center|thumb|The context menu with default items included.](http://gmod.org/mediawiki/images/thumb/0/0b/Menu-customization2.png/600px-Menu-customization2.png)
 
 Note: You'll note in the above that "placeholder" menu items are put in place to prevent the default "View details" from being overwritten. There are some caveats with regards to these placeholder items. You can't rearrange them or choose which ones you want. You can only overwrite them. Custom items will overwrite the default ones one-by-one.
 
