@@ -893,7 +893,6 @@ They display everything that `Alignments2` tracks do, plus they support the same
 
 ![center|1124px|border|JBrowse displaying short-read alignments](http://gmod.org/mediawiki/images/7/7e/JBrowse_alignment_and_coverage.png)
 
-[center|1124px|border|alt=JBrowse displaying short-read alignments](/File:JBrowse_alignment_and_coverage.png "wikilink")
 
 BAM Data Configuration Options
 ------------------------------
@@ -933,7 +932,7 @@ Introduced in JBrowse 1.5.0, Wiggle tracks require that the user's browser suppo
 
 Beginning with JBrowse 1.7.0, there are two available subtypes of Wiggle tracks, `Wiggle/XYPlot` and `Wiggle/Density`. The XYPlot wiggle track displays quantitative data as an x/y plot, and the Density displays the data as varying intensities of color.
 
-[915px|center|border](/File:Jbrowse_wiggle_tracks.png "wikilink")
+![915px|center|border|Wiggle tracks](http://gmod.org/mediawiki/images/7/71/Jbrowse_wiggle_tracks.png)
 
 Example BigWig-based Wiggle XY-Plot Track Configuration
 -------------------------------------------------------
@@ -992,11 +991,11 @@ Wiggle track configuration options
 |`scale`|`linear|log, default linear` Graphing scale, either linear or logarithmic.|
 |`min_score`|Number. The minimum value to be graphed. Calculated according to **autoscale** if not provided.|
 |`max_score`|Number. The maximum value to be graphed. Calculated according to **autoscale** if not provided.|
-|`autoscale`|`local|clipped_global|global|z_score` If one or more of `min_score` and `max_score` options are absent, then these values will be calculated automatically. The `autoscale` option controls how the calculation is done. A value of `local` (only available and set as the default in JBrowse 1.9.0 and above) sets the display scale to fit the range of the data being displayed in the current viewing window. A value of `global` will use global statistics (if available) for the entire quantitative dataset to find min_score and max_score values. `z_score` will use either ±`z_score_bound` if it is set, or will use ±4 otherwise. `clipped_global` is similar to `global`, except the bounds will be limited to ±`z_score_bound`, or ±4 if `z_score_bound` is not set.|
+|`autoscale`|`local\|clipped_global\|global\|z_score` If one or more of `min_score` and `max_score` options are absent, then these values will be calculated automatically. The `autoscale` option controls how the calculation is done. A value of `local` (only available and set as the default in JBrowse 1.9.0 and above) sets the display scale to fit the range of the data being displayed in the current viewing window. A value of `global` will use global statistics (if available) for the entire quantitative dataset to find min_score and max_score values. `z_score` will use either ±`z_score_bound` if it is set, or will use ±4 otherwise. `clipped_global` is similar to `global`, except the bounds will be limited to ±`z_score_bound`, or ±4 if `z_score_bound` is not set.|
 |`variance_band`|`1 or 0` If 1, draw a yellow line showing the mean, and two shaded bands showing ±1 and ±2 standard deviations from the mean.|
 |`z_score_bound`|for z-score based graphs, the bounds to use.|
 |`data_offset`|number, default zero. If set, will offset the data display by the given value. For example, a `data_offset` of -100 would make a data value of 123 be displayed as 23, and a `data_offset` of 100 would make 123 be displayed as 223.|
-|`bicolor_pivot`|`"mean"|"zero"|(num)` Where to change from pos_color to neg_color when drawing bicolor plots. Can be "mean", "zero", or a numeric value. Default 0.|
+|`bicolor_pivot`|`"mean"\|"zero"\|(num)` Where to change from pos_color to neg_color when drawing bicolor plots. Can be "mean", "zero", or a numeric value. Default 0.|
 |`style→pos_color`|CSS color, default "blue". When drawing bicolor plots, the fill color to use for values that are above the pivot point. Can be a callback returning a color as well.|
 |`style→neg_color`|CSS color, default "red". When drawing bicolor plots, the fill color to use for values that are below the pivot point. Can be a callback returning a color as well.|
 |`disable_clip_markers`|boolean, default false. If true, disables clip markers, which are 2-pixel colored regions at the edge of the graph that indicate when the data value lies outside the displayed range.|
