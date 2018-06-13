@@ -242,13 +242,12 @@ This will copy yourfile.fa and yourfile.fa.fai to the data directory
 |------|-----|
 |fasta, indexed_fasta, twobit, gff, sizes, or conf|Path to the file that JBrowse will use to import sequences. With the fasta and gff options, the sequence information is imported directly from the specified file. With the sizes option, a tab delimited file with chromosome names and lengths is used, but no sequence information is added. With the conf option, the specified config file includes the details necessary to access a database that contains the sequence information. Exactly one of these three options must be used. With indexed_fasta, the samtools faidx yourfile.fa must be run before hand. With twobit, the twobit file will automatically be copied into your data directory.|
 |out|A path to the output directory (default is 'data' in the current directory)|
-|seqdir|The directory where the reference sequences are stored (default: \<output directory\>
-/seq)|
+|seqdir|The directory where the reference sequences are stored (default: \<output directory\>\/seq)|
 |noseq|Causes no reference sequence track to be created. This is useful for reducing disk usage.|
 |refs|A comma-delimited list of the names of sequences to be imported as reference sequences. This option (or refid) is required when using the conf option. It is not required when the fasta or gff options are used, but it can be useful with these options, since it can be used to select which sequences JBrowse will import.|
-|refids|A comma-delimited list of the database identifiers of sequences to be imported as reference sequences. This option is useful when working with a [Chado](/Chado "wikilink") database that contains data from multiple different species, and those species have at least one chromosome with the same name (e.g. chrX). In this case, the desired chromosome cannot be uniquely identified by name, so it is instead identified by ID. This ID can be found in the 'feature_id' column of 'feature' table in a Chado database.|
+|refids|A comma-delimited list of the database identifiers of sequences to be imported as reference sequences. This option is useful when working with a [Chado](http://gmod.org/wiki/Chado) database that contains data from multiple different species, and those species have at least one chromosome with the same name (e.g. chrX). In this case, the desired chromosome cannot be uniquely identified by name, so it is instead identified by ID. This ID can be found in the 'feature_id' column of 'feature' table in a Chado database.|
 
-Note: the \`prepare-refseqs.pl --sizes chrom.sizes\` option is maybe underappreciated. You can technically run jbrowse without any sequence data loaded, simply a set of chromosomes and their sizes. The chrom.sizes file simply can contain two column tab seperated list of chromosome names and their lengths.
+Note: the `prepare-refseqs.pl --sizes chrom.sizes` option is maybe underappreciated. You can technically run jbrowse without any sequence data loaded, simply a set of chromosomes and their sizes. The chrom.sizes file simply can contain two column tab seperated list of chromosome names and their lengths.
 
 Formatting Feature Data
 =======================
