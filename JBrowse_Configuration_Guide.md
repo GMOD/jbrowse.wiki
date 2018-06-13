@@ -1,6 +1,5 @@
 ---
-title: JBrowse Configuration Guide
-permalink: /JBrowse_Configuration_Guide/
+JBrowse Configuration Guide
 ---
 
 This page provides a comprehensive reference guide for configuring JBrowse. If you find something that is missing or inaccurate, please feel very free to edit it!
