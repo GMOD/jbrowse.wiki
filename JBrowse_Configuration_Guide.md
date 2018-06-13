@@ -111,17 +111,18 @@ This text configuration format can be used to specify
 
 The text format has several benefits, including the ability to specify multi-line callbacks. Example:
 
-`# BAM track with a new callback`
-`[tracks.mytrack]`
-`storeClass  = JBrowse/Store/SeqFeature/BAM`
-`type        = JBrowse/View/Track/Alignments2`
-`urlTemplate = myfile.bam`
-`key         = My BAM track`
-`style.color = function(feature) {`
-`   /* comment */`
-`   return 'red';`
-` }`
-
+```
+# BAM track with a new callback
+[tracks.mytrack]
+storeClass  = JBrowse/Store/SeqFeature/BAM
+type        = JBrowse/View/Track/Alignments2
+urlTemplate = myfile.bam
+key         = My BAM track
+style.color = function(feature) {
+   /* comment */
+   return 'red';
+ }
+```
 #### Considerations for the text-based .conf format
 
 -   Comments should start with \#
@@ -129,14 +130,16 @@ The text format has several benefits, including the ability to specify multi-lin
 -   Don't quote the values in the file, e.g key=My BAM track, not key="My BAM track"
 -   Nested values can specified using 'dot' notation, e.g. "style.color"
 -   A "section" can be specified with square brackets, e.g. [trackMetadata] will create the config variable trackMetadata and the values in the section are added to it.
--   Extra JSON values can be specified in the conf file using the syntax json:{...} (see [[4](/#Customizing_Right-click_Context_Menus "wikilink")] for example)
+-   Extra JSON values can be specified in the conf file using the syntax json:{...} (see [[4](/#customizing-right-click-context-menus "wikilink")] for example)
 -   Very large .conf files (thousands of lines) files can take longer to parse than equivalent JSON
 -   An array of values can be built up over multiple lines e.g.
 
-`    [trackMetadata]`
-`    sources =`
-`       + data/mymeta.csv`
-`       + data/more_meta.csv`
+```
+    [trackMetadata]
+    sources =
+       + data/mymeta.csv
+       + data/more_meta.csv
+```
 
 #### Callback-function specific considerations for the text-based .conf format
 
