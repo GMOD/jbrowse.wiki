@@ -1015,7 +1015,7 @@ Variant Tracks (VCF)
 
 Beginning in JBrowse 1.9.0, JBrowse can display feature data directly from VCF files, and has an `HTMLVariants` track type that is optimized for displaying the potentially large amounts of detailed data that go with each variant.
 
-[800px|center|thumb|Variant details display, showing a genotypes summary and sortable table of 1094 genotypes.](/File:JBrowse_variant_details.png "wikilink")
+![800px|center|thumb|Variant details display, showing a genotypes summary and sortable table of 1094 genotypes.](http://gmod.org/mediawiki/images/3/3c/JBrowse_variant_details.png)
 
 VCF files used with the `VCFTabix` must be compressed with `bgzip` and indexed with `tabix`, both of which are part of the [samtools](http://samtools.sourceforge.net/) package. This is usually done with commands like:
 
@@ -1099,14 +1099,14 @@ Note that the colors of nucleotide bases rendered is controlled via CSS, so you 
 
 The amino acid track highlights can also be controlled via CSS. They can be either the letter "aminoAcid_m" for example or the "aminoAcid_start", "aminoAcid_stop" classes
 
-`.translatedSequence td.aminoAcid_start`
-`.translatedSequence td.aminoAcid_m`
-`.translatedSequence td.aminoAcid_k`
+`.translatedSequence td.aminoAcid_start
+.translatedSequence td.aminoAcid_m
+.translatedSequence td.aminoAcid_k`
 
 Pre-rendered Image Tracks
 =========================
 
-JBrowse supports tracks based on pre-generated PNG or JPEG images that are tiled along the reference sequence. Currently, JBrowse ships with two different image track generators: [wig-to-json.pl](/#wig-to-json.pl "wikilink"), which generates images showing simple quantitative (wiggle) data, and [draw-basepair-track.pl](/#draw-basepair-track.pl "wikilink"), which draws arcs to show the base pairing structure of RNAs.
+JBrowse supports tracks based on pre-generated PNG or JPEG images that are tiled along the reference sequence. Currently, JBrowse ships with two different image track generators: [wig-to-json.pl](#wig-to-jsonpl "wikilink"), which generates images showing simple quantitative (wiggle) data, and [draw-basepair-track.pl](#draw-basepair-trackpl "wikilink"), which draws arcs to show the base pairing structure of RNAs.
 
 wig-to-json.pl
 --------------
