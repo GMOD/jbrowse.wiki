@@ -670,11 +670,7 @@ Feature tracks can be configured to display a context menu of options when a use
 
 This configuration results in a context menu like the one pictured below. For details on what each of the options supported by menu items does, see [Click Configuration Options](#click-configuration-options "wikilink").
 
-![The context menu rendered from this example configuration.](http://gmod.org/wiki/File:Jbrowse_rightclick.png)
-
-<img src="http://gmod.org/mediawiki/images/thumb/f/fe/Jbrowse_rightclick.png/800px-Jbrowse_rightclick.png">
-
-[800px|center|thumb|The context menu rendered from this example configuration.]()
+![800px|center|thumb|The context menu rendered from this example configuration.](http://gmod.org/mediawiki/images/thumb/f/fe/Jbrowse_rightclick.png/800px-Jbrowse_rightclick.png)
 
 To add a separator, put the following item in your menuTemplate
 
@@ -732,25 +728,20 @@ Or a structure containing options like:
 
 The available options for a click action are:
 
-iconClass: Used only for click actions in context menus. Usually, you will want to specify one of the Dijit icon classes here. Although they are not well documented, a list of available icon classes can be seen at <https://github.com/dojo/dijit/blob/1.7.2/icons/commonIcons.css>.
-
-action: Either a JavaScript function to run in response to the click (e.g. "function(){..}"), or one of the following special strings:
+- iconClass: Used only for click actions in context menus. Usually, you will want to specify one of the Dijit icon classes here. Although they are not well documented, a list of available icon classes can be seen at <https://github.com/dojo/dijit/blob/1.7.2/icons/commonIcons.css>.
+- action: Either a JavaScript function to run in response to the click (e.g. "function(){..}"), or one of the following special strings:
 
 -   "iframeDialog" - the default - causes the given **url** to be opened in a popup dialog box within JBrowse, in an `iframe` element.
 -   "newWindow" - causes the given **url** to be opened in a new browser window.
 -   "navigateTo" - added in JBrowse 1.10.8, opens the given **url** in the same browser window, navigating the user away from JBrowse.
 -   "contentDialog" - causes the JavaScript string or callback set in the **content** option to be displayed in the dialog box.
--   "defaultDialog" - Performs the normal popup action. See [JBrowse_Configuration_Guide\#Customizing_Mouse-over_behavior](/JBrowse_Configuration_Guide#Customizing_Mouse-over_behavior "wikilink") for an example of when this is useful.
--   "xhrDialog" - causes the given **url** to be opened in a popup dialog, containing the HTML fetched from the given **url** option. The difference between "iframeDialog" and "xhrDialog" is that an iframeDialog's URL should point to a complete web page, while an xhrDialog's URL should point to a URL on the same server (or that supports [CORS](/CORS "wikilink")) that contains just a snippet of HTML (not a complete web page). For those familiar with GBrowse, the xhrDialog is similar to GBrowse popup balloons that use a *url:...* target, while the contentDialog is similar to a GBrowse popup balloon with a normal target. GBrowse does not have an equivalent of the iframeDialog.]
+-   "defaultDialog" - Performs the normal popup action. See [JBrowse_Configuration_Guide\#Customizing_Mouse-over_behavior](#customizing-mouse-over-behavior "wikilink") for an example of when this is useful.
+-   "xhrDialog" - causes the given **url** to be opened in a popup dialog, containing the HTML fetched from the given **url** option. The difference between "iframeDialog" and "xhrDialog" is that an iframeDialog's URL should point to a complete web page, while an xhrDialog's URL should point to a URL on the same server (or that supports [CORS](http://gmod.org/wiki/CORS)) that contains just a snippet of HTML (not a complete web page). For those familiar with GBrowse, the xhrDialog is similar to GBrowse popup balloons that use a *url:...* target, while the contentDialog is similar to a GBrowse popup balloon with a normal target. GBrowse does not have an equivalent of the iframeDialog.]
 -   "Javascript callback" - If you use a javascript callback for the action parameter, then the function signature will be function(clickEvent) { ... } and the clickEvent doesn't contain particularly useful info, but you can access the feature object using this.feature.get('name'); for example.
-
-content: string (interpolated with feature fields) or JS callback that returns either a string or (beginning in 1.10.0) a dojo/Deferred object that will resolve to a string. Used only by a contentDialog.
-
-url: URL used by newWindow, xhrDialog, or iframeDialog actions.
-
-label: descriptive label for the link. In a right-click context menu, this will be the text in the menu item. In a onClick section, it will be the mouse-over description too. See [JBrowse_Configuration_Guide\#Customizing_Mouse-over_behavior](/JBrowse_Configuration_Guide#Customizing_Mouse-over_behavior "wikilink") for details on the mouse-over behavior.
-
-title: title used for the popup window
+- content: string (interpolated with feature fields) or JS callback that returns either a string or (beginning in 1.10.0) a dojo/Deferred object that will resolve to a string. Used only by a contentDialog.
+- url: URL used by newWindow, xhrDialog, or iframeDialog actions.
+- label: descriptive label for the link. In a right-click context menu, this will be the text in the menu item. In a onClick section, it will be the mouse-over description too. See [JBrowse_Configuration_Guide\#Customizing_Mouse-over_behavior](#customizing-mouse-over-behavior "wikilink") for details on the mouse-over behavior.
+- title: title used for the popup window
 
 Using callbacks to customize feature tracks
 -------------------------------------------
@@ -800,18 +791,20 @@ Base mismatches are displayed based on the contents of the feature's `MD` field 
 
 The most basic Alignments2 track configuration in tracks.conf format is
 
-`[tracks.alignments]`
-`urlTemplate=FM.01.new.sorted.chr11.bam`
-`type=Alignments2`
-
+```
+[tracks.alignments]
+urlTemplate=FM.01.new.sorted.chr11.bam
+type=Alignments2
+```
 The most basic track configuration in trackList.json format is
 
-`{`
-`  "label": "alignments",`
-`  "urlTemplate": "FM.01.new.sorted.chr11.bam",`
-`  "type": "Alignments2"`
-`}`
-
+```
+{
+  "label": "alignments",
+  "urlTemplate": "FM.01.new.sorted.chr11.bam",
+  "type": "Alignments2"
+}
+```
 Note that this uses several tricks, including automatically inferring track type to be JBrowse/View/Track/Alignments2 from just saying Alignments2 (it could have also said "type": "JBrowse/View/Track/Alignments2", and it also infers the storeClass to be JBrowse/Store/SeqFeature/BAM. You can use "storeClass": "JBrowse/Store/SeqFeature/BAM" for completeness. Not all track types infer the storeClass.
 
 List of configuration options:
