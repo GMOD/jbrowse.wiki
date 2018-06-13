@@ -130,7 +130,7 @@ style.color = function(feature) {
 -   Don't quote the values in the file, e.g key=My BAM track, not key="My BAM track"
 -   Nested values can specified using 'dot' notation, e.g. "style.color"
 -   A "section" can be specified with square brackets, e.g. [trackMetadata] will create the config variable trackMetadata and the values in the section are added to it.
--   Extra JSON values can be specified in the conf file using the syntax json:{...} (see [[4](/#customizing-right-click-context-menus "wikilink")] for example)
+-   Extra JSON values can be specified in the conf file using the syntax json:{...} (see [4](#customizing-right-click-context-menus "wikilink") for example)
 -   Very large .conf files (thousands of lines) files can take longer to parse than equivalent JSON
 -   An array of values can be built up over multiple lines e.g.
 
@@ -146,7 +146,7 @@ style.color = function(feature) {
 -   Comments inside callbacks can use the /\* \*/ format but not the // format
 -   All lines of a multi-line callback should be spaced away from the left-most column, including the closing bracket (see the style.color example above)
 -   There should be no blank lines inside a multi-line callback
--   Refer to [[5](/#Including_external_files_and_functions_in_trackList.json "wikilink")] for more info on multi-line functions
+-   Refer to [5](#including-external-files-and-functions-in-trackListjson "wikilink") for more info on multi-line functions
 
 ### Configuration loading details
 
@@ -216,7 +216,7 @@ prepare-refseqs.pl
 
 This script is used to format sequence data for use by JBrowse, and must be run before adding other tracks. In addition to formatting the sequence data, this script creates a track called "DNA" that displays the reference sequence. The simplest way to use it is with the --fasta option, which uses a single sequence or set of reference sequences from a [FASTA](/Glossary#FASTA "wikilink") file:
 
-`bin/prepare-refseqs.pl --fasta `<fasta file>` [options]`
+`bin/prepare-refseqs.pl --fasta \<fasta file\> [options]`
 
 If the file has multiple sequences (e.g. multiple chromosomes), each sequence will become a reference sequence by default. You may switch between these sequences by selecting the sequence of interest via the pull-down menu to the right of the large "zoom in" button.
 
