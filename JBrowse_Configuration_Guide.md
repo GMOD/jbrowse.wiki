@@ -445,7 +445,7 @@ style.color = function( feature, variableName, glyphObject, track ) { 
     return track.config.variantIsHeterozygous(feature) ? 'red' : 'blue'; 
   }
 ```
-Note: the multiline callbacks are only enabled in the tracks.conf form. See [Text Configuration Format (.conf)](#text-configuration-format-28conf29 "wikilink") for more considerations about this format.
+Note: the multiline callbacks are only enabled in the tracks.conf form. See [Text Configuration Format (.conf)](#text-configuration-format-conf "wikilink") for more considerations about this format.
 
 Generic Track Configuration Options
 -----------------------------------
@@ -461,27 +461,27 @@ Starting in JBrowse version 1.11.3, the ability to customize parts of the 'View 
 
 Here is an example in tracks.conf format for formatting the "Name" field by adding a link to it:
 
-`[tracks.mygff]`
-`key = My Gene Track`
-`storeClass = JBrowse/Store/SeqFeature/NCList`
-`type = FeatureTrack`
-`fmtDetailValue_Name = function(name) {`
-`   return "<a href='http://www.example.com?featurename="+name+"'>"+name+"</a>";`
-` }`
-
+```
+[tracks.mygff]
+key = My Gene Track
+storeClass = JBrowse/Store/SeqFeature/NCList
+type = FeatureTrack
+fmtDetailValue_Name = function(name) {
+   return "<a href='http://www.example.com?featurename="+name+"'>"+name+"</a>";
+ }
+```
 Note: It is also easy to specify these methods in trackList.json format.
+```
+{
+ "key": "My Gene Track",
+ "storeClass" : "JBrowse/Store/SeqFeature/NCList",
+ "type" : "FeatureTrack",
+ "label": "mygff",
+ "fmtDetailValue_Name": "function(name) { return '<a href=\"http://www.example.com?featurename='+name+'\">'+name+'</a>'; }"
+}
+```
+Addendum: If the field has multiple values (e.g. multiple DBXrefs or GO terms), then the callback will receive an array as it's argument, and then you can also return an array which indicates that each element will be formatted inside its own \<div\>.
 
-`{`
-` "key": "My Gene Track",`
-` "storeClass" : "JBrowse/Store/SeqFeature/NCList",`
-` "type" : "FeatureTrack",`
-` "label": "mygff",`
-` "fmtDetailValue_Name": "function(name) { return '<a href=\"http://www.example.com?featurename='+name+'\">'+name+'</a>'; }"`
-`}`
-
-Addendum: If the field has multiple values (e.g. multiple DBXrefs or GO terms), then the callback will receive an array as it's argument, and then you can also return an array which indicates that each element will be formatted inside its own
-
-<div>
 ### Additional customizations to the pop-up boxes
 
 In JBrowse 1.11.5, some additional customizations to the pop-up boxes were added.
