@@ -867,19 +867,21 @@ Like the other alignment tracks, base mismatches are displayed based on the cont
 
 **Note: Since the SNPCoverage track dynamically calculates coverage and putative SNPs directly from alignment data, it is not recommended for use with very dense feature data, such as deep-coverage BAM files.** For these types of files, it's recommended to pre-generate a BigWig file of the coverage and a VCF file of putative SNPs, and display those instead.
 
+![800px|thumb|center|A SNPCoverage track with corresponding Alignments2 track.](http://gmod.org/mediawiki/images/7/78/JBrowse_SNP_Coverage.png)
+
 [800px|thumb|center|A SNPCoverage track with corresponding Alignments2 track.](/File:JBrowse_SNP_Coverage.png "wikilink")
 
 ### Example SNPCoverage Configuration
 
 In your data/tracks.conf file:
-
-` [tracks.my-bam-coverage-track]`
-` storeClass = JBrowse/Store/SeqFeature/BAM`
-` urlTemplate = volvox-sorted.bam`
-` type = JBrowse/View/Track/SNPCoverage`
-` metadata.Description = SNP/Coverage view of volvox-sorted.bam, simulated resequencing alignments.`
-` key = BAM - volvox-sorted SNPs/Coverage`
-
+```
+ [tracks.my-bam-coverage-track]
+ storeClass = JBrowse/Store/SeqFeature/BAM
+ urlTemplate = volvox-sorted.bam
+ type = JBrowse/View/Track/SNPCoverage
+ metadata.Description = SNP/Coverage view of volvox-sorted.bam, simulated resequencing alignments.
+ key = BAM - volvox-sorted SNPs/Coverage
+```
 Note that urlTemplate will refer to a file relative to the "data" directory that you are using.
 
 Alignments
