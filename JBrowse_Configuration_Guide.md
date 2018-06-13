@@ -74,7 +74,8 @@ The JSON configuration format was the first format supported by JBrowse, and is 
 
 As an example, the trackList.json file might have something like this. Here is an example of a BAM track
 
-`{
+```json
+{
  "tracks": [
    {
      "urlTemplate" : "volvox-sorted.bam",
@@ -85,7 +86,8 @@ As an example, the trackList.json file might have something like this. Here is a
      "style": { "color": "red" }
    }
  ]
-}`
+}
+```
 
 The specifics of this config are not essential, we are specifying an array of tracks in a trackList.json style, and each track is an object that includes some parameters like the urlTemplate to refer to the location of the BAM file on the server relative to the data directory, the color of the features, etc.
 
