@@ -1018,9 +1018,10 @@ Beginning in JBrowse 1.9.0, JBrowse can display feature data directly from VCF f
 ![800px|center|thumb|Variant details display, showing a genotypes summary and sortable table of 1094 genotypes.](http://gmod.org/mediawiki/images/3/3c/JBrowse_variant_details.png)
 
 VCF files used with the `VCFTabix` must be compressed with `bgzip` and indexed with `tabix`, both of which are part of the [samtools](http://samtools.sourceforge.net/) package. This is usually done with commands like:
-
-`   bgzip my.vcf`
-`   tabix -p vcf my.vcf.gz`
+```
+   bgzip my.vcf
+   tabix -p vcf my.vcf.gz
+```
 
 Example VCF-based Variant Track Configuration
 ---------------------------------------------
@@ -1098,10 +1099,11 @@ Note that the colors of nucleotide bases rendered is controlled via CSS, so you 
 `base_n,base_a,base_g,base_t,base_c`
 
 The amino acid track highlights can also be controlled via CSS. They can be either the letter "aminoAcid_m" for example or the "aminoAcid_start", "aminoAcid_stop" classes
-
-`.translatedSequence td.aminoAcid_start
+```
+.translatedSequence td.aminoAcid_start
 .translatedSequence td.aminoAcid_m
-.translatedSequence td.aminoAcid_k`
+.translatedSequence td.aminoAcid_k
+```
 
 Pre-rendered Image Tracks
 =========================
@@ -1125,7 +1127,7 @@ In order to use wig-to-json.pl, the code for wig2png must be compiled. Normally,
 
 Hint: If you are using this type of track to plot a measure of a prediction's quality, where the range of possible quality scores is from some lowerbound to some upperbound (for instance, between 0 and 1), you can specify these bounds with the max and min options.
 
-[600px|center|thumb|Summary of wig-to-json.pl options.](/File:Wiggle-options.png "wikilink")
+![600px|center|thumb|Summary of wig-to-json.pl options.](http://gmod.org/mediawiki/images/2/26/Wiggle-options.png)
 
 |Option|Value|
 |------|-----|
@@ -1147,19 +1149,19 @@ Hint: If you are using this type of track to plot a measure of a prediction's qu
 
 You need libpng and a C++ compiler; you can get these with [Homebrew](http://mxcl.github.com/homebrew/), [MacPorts](http://www.macports.org/), or [Fink](http://www.finkproject.org/).
 
-Once you have those installed, you need to compile the JBrowse wiggle-processing program. JBrowse includes a makefile to do this, but you may need to add the paths for <span class="code">libpng</span> and <span class="code">png.h</span> to your compiler's library and include paths. For example, if libpng is in <span class="code">/usr/X11</span>, you can run <span class="code">configure</span> like this:
+Once you have those installed, you need to compile the JBrowse wiggle-processing program. JBrowse includes a makefile to do this, but you may need to add the paths for `libpng` and `png.h` to your compiler's library and include paths. For example, if libpng is in `/usr/X11`, you can run `configure` like this:
 
 ` ./configure CXXFLAGS=-I/usr/X11/include LDFLAGS=-L/usr/X11/lib`
 
-Depending on which OS X you have (and whether you're using MacPorts/fink/etc.), libpng might be somewhere other than <span class="code">/usr/X11</span>, like <span class="code">/opt/local</span> for example. To find where libpng is, try <span class="code">locate libpng</span>
+Depending on which OS X you have (and whether you're using MacPorts/fink/etc.), libpng might be somewhere other than `/usr/X11`, like `/opt/local` for example. To find where libpng is, try `locate libpng`.
 
 #### Ubuntu / Debian Linux
 
-Be sure to install the <span class="code">libpng\#\#</span> and <span class="code">libpng\#\#-dev</span> packages, where <span class="code">\#\#</span> is a number such as 12 or 15, depending on the version of Ubuntu.
+Be sure to install the `libpng\#\#` and `libpng\#\#-dev` packages, where `\#\#` is a number such as 12 or 15, depending on the version of Ubuntu.
 
 #### Red Hat/CentOS/Fedora Linux
 
-Be sure to install the <span class="code">libpng</span> and <span class="code">libpng-devel</span> packages.
+Be sure to install the `libpng` and `libpng-devel` packages.
 
 draw-basepair-track.pl
 ----------------------
@@ -1169,8 +1171,7 @@ This script inputs a single base pairing track into JBrowse. A base pairing trac
 ### Basic usage
 
 `bin/draw-basepair-track.pl --gff <gff file> --tracklabel <track name> [options]`
-
-[600px|center|thumb|Summary of draw-basepair-track.pl options.](/File:Basepair-options.png "wikilink")
+![600px|center|thumb|Summary of draw-basepair-track.pl options.](http://gmod.org/mediawiki/images/e/e2/Basepair-options.png)
 
 |Option|Value|
 |------|-----|
