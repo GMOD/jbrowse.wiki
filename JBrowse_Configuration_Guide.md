@@ -661,14 +661,16 @@ Feature tracks can be configured to display a context menu of options when a use
               "iconClass": "dijitIconDatabase",
               "title": "Create a url with a callback",
               "url": "function(track,feature) { return
-                  '`[`http://www.example.com?refseq`](http://www.example.com?refseq)`='+track.refSeq.name
+                  'http://www.example.com?refseq='+track.refSeq.name
                   +'&featurename='+feature.get('name')+'&start='+feature.get('start')+'&end='+feature.get('end'); }"
              },
         ]
      }
 ```
 
-This configuration results in a context menu like the one pictured below. For details on what each of the options supported by menu items does, see [\#Click Configuration Options](/#Click_Configuration_Options "wikilink").
+This configuration results in a context menu like the one pictured below. For details on what each of the options supported by menu items does, see [Click Configuration Options](#click-configuration-options "wikilink").
+
+<img src="http://gmod.org/wiki/File:Jbrowse_rightclick.png" width="800px">
 
 [800px|center|thumb|The context menu rendered from this example configuration.](/File:Jbrowse_rightclick.png "wikilink")
 
@@ -677,31 +679,33 @@ To add a separator, put the following item in your menuTemplate
 `{ type: 'dijit/MenuSeparator' }`
 
 Note that you can keep the default right-click menu items in JBrowse by just setting "blank" placeholders in the menuTemplate.
-
-`   "menuTemplate" : [ `
-`        {   `
-`         "label" : "View details",`
-`       },  `
-`       {   `
-`         "label" : "Highlight this gene",`
-`       },  `
-`       {   `
-`         "label" : "Open example.com in an iframe popup",`
-`         "title" : "The magnificent example.com (feature{name})",`
-`         "iconClass" : "dijitIconDatabase",`
-`         "action": "iframeDialog",`
-`         "url" : "`[`http://www.example.com?featurename`](http://www.example.com?featurename)`={name}"`
-`       }   `
-`   ]`
+```
+   "menuTemplate" : [ 
+        {   
+         "label" : "View details",
+       },  
+       {   
+         "label" : "Highlight this gene",
+       },  
+       {   
+         "label" : "Open example.com in an iframe popup",
+         "title" : "The magnificent example.com (feature{name})",
+         "iconClass" : "dijitIconDatabase",
+         "action": "iframeDialog",
+         "url" : "http://www.example.com?featurename={name}"
+       }   
+   ]
+```
 
 Alternatively, if you are using tracks.conf format, you can build a menuTemplate similar to the above configuration using the following:
-
-`    menuTemplate+=json:{"label": "View details"}`
-`    menuTemplate+=json:{"label": "Highlight this gene"}`
-`    menuTemplate+=json:{"label": "Open example.com in an iframe popup", "iconClass" : "dijitIconDatabase","action": "iframeDialog","url" : "`[`http://www.example.com?featurename`](http://www.example.com?featurename)`={name}"}`
-
+```
+    menuTemplate+=json:{"label": "View details"}
+    menuTemplate+=json:{"label": "Highlight this gene"}
+    menuTemplate+=json:{"label": "Open example.com in an iframe popup", "iconClass" : "dijitIconDatabase","action": "iframeDialog","url" : "http://www.example.com?featurename={name}"}
+```
 This results in a context menu like the one pictured below.
 
+<img src="http://gmod.org/wiki/File:Menu-customization2.png" width="600px">
 [600px|center|thumb|The context menu with default items included.](/File:Menu-customization2.png "wikilink")
 
 Note: You'll note in the above that "placeholder" menu items are put in place to prevent the default "View details" from being overwritten. There are some caveats with regards to these placeholder items. You can't rearrange them or choose which ones you want. You can only overwrite them. Custom items will overwrite the default ones one-by-one.
