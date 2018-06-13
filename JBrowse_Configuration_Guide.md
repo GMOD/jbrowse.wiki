@@ -254,17 +254,17 @@ Formatting Feature Data
 
 JBrowse has several different tools that can be used to convert range-based annotation data (genes, transcripts, etc) to range-indexed sets of static JSON files that are very fast for JBrowse to access. Each of these tools also adds a track configuration stanza to the `trackList.json` configuration file in its output directory.
 
--   [flatfile-to-json.pl](/#flatfile-to-json.pl "wikilink") - import GFF3 and BED files (**recommended for new users**)
--   [biodb-to-json.pl](/#biodb-to-json.pl "wikilink") - import from a Bio::DB::SeqFeature::Store database (recommended for users with existing databases)
--   [ucsc-to-json.pl](/#ucsc-to-json.pl "wikilink") - import UCSC database dumps (.sql and .txt.gz)
+-   [flatfile-to-json.pl](#flatfile-to-jsonpl "wikilink") - import GFF3 and BED files (**recommended for new users**)
+-   [biodb-to-json.pl](#biodb-to-jsonpl "wikilink") - import from a Bio::DB::SeqFeature::Store database (recommended for users with existing databases)
+-   [ucsc-to-json.pl](#ucsc-to-jsonpl "wikilink") - import UCSC database dumps (.sql and .txt.gz)
 
 ### flatfile-to-json.pl
 
-Each run of this script formats a single track for JBrowse. A *flat file* is a data set that exists entirely in a single file. For this script, the file must be a [GFF3](/GFF3 "wikilink"), [BED](http://www.ensembl.org/info/website/upload/bed.html), or GenBank text file.
+Each run of this script formats a single track for JBrowse. A *flat file* is a data set that exists entirely in a single file. For this script, the file must be a [GFF3](http://gmod.org/wiki/GFF3), [BED](http://www.ensembl.org/info/website/upload/bed.html), or GenBank text file.
 
 Basic usage:
 
-`   bin/flatfile-to-json.pl --[gff|gbk|bed] `<flat file>` --tracklabel `<track name>` [options]`
+`   bin/flatfile-to-json.pl --[gff|gbk|bed] <flat file> --tracklabel <track name> [options]`
 
 For a full list of the options supported by flatfile-to-json.pl, run it with the --help option
 
@@ -308,7 +308,7 @@ This script uses a [config file](/JBrowseDev/Current/Usage/ConfigFiles "wikilink
 
 Basic usage:
 
-`   bin/biodb-to-json.pl --conf `<config file>` [options]`
+`   bin/biodb-to-json.pl --conf <config file> [options]`
 
 For a full list of the options supported by biodb-to-json.pl, run it with the --help option, like:
 
@@ -324,7 +324,7 @@ In addition to all of the feature-containing tables that you want to use as JBro
 
 Basic usage:
 
-`  bin/ucsc-to-json.pl --in `<directory with files from UCSC>` --track `<database table name>` [options]`
+`  bin/ucsc-to-json.pl --in <directory with files from UCSC> --track <database table name> [options]`
 
 Hint: If you're using this approach, it might be convenient to also download the sequence(s) from UCSC. These are usually available from the "Data set by chromosome" link for the particular genome or from the FTP server.
 
@@ -424,7 +424,7 @@ All style callbacks are like:
 
 And the glyph callback is like:
 
-`   function( featureObject ) { return 'JBrowse/View/FeatureGlyph/`<glyphclassname>`'; }`
+`   function( featureObject ) { return 'JBrowse/View/FeatureGlyph/<glyphclassname>'; }`
 
 So, for example, if you wanted to customize a CanvasVariants track to color all homozygous variants blue, and all heterozygous variants red, you could set something like:
 
@@ -466,7 +466,7 @@ Here is an example in tracks.conf format for formatting the "Name" field by addi
 `storeClass = JBrowse/Store/SeqFeature/NCList`
 `type = FeatureTrack`
 `fmtDetailValue_Name = function(name) {`
-`   return "`<a href='http://www.example.com?featurename="+name+"'>`"+name+"`</a>`";`
+`   return "<a href='http://www.example.com?featurename="+name+"'>"+name+"</a>";`
 ` }`
 
 Note: It is also easy to specify these methods in trackList.json format.
@@ -476,7 +476,7 @@ Note: It is also easy to specify these methods in trackList.json format.
 ` "storeClass" : "JBrowse/Store/SeqFeature/NCList",`
 ` "type" : "FeatureTrack",`
 ` "label": "mygff",`
-` "fmtDetailValue_Name": "function(name) { return '`<a href=\"http://www.example.com?featurename='+name+'\">`'+name+'`</a>`'; }"`
+` "fmtDetailValue_Name": "function(name) { return '<a href=\"http://www.example.com?featurename='+name+'\">'+name+'</a>'; }"`
 `}`
 
 Addendum: If the field has multiple values (e.g. multiple DBXrefs or GO terms), then the callback will receive an array as it's argument, and then you can also return an array which indicates that each element will be formatted inside its own
@@ -491,7 +491,7 @@ In JBrowse 1.11.5, some additional customizations to the pop-up boxes were added
 `fmtDetailValue_Name = function(name, feature) {`
 `    /* only add links to the top-level feature */`
 `    if(feature.get('type')=='mRNA') {`
-`        return name + ' [`<a href=http://www.ncbi.nlm.nih.gov/gquery/?term='+name+'>`Search NCBI`</a>`]';`
+`        return name + ' [<a href=http://www.ncbi.nlm.nih.gov/gquery/?term='+name+'>Search NCBI</a>]';`
 `    }`
 `  }`
 
@@ -1130,7 +1130,7 @@ In order to use wig-to-json.pl, the code for wig2png must be compiled. Normally,
 
 ### Basic usage
 
-` bin/wig-to-json.pl --wig `<wig file>` --tracklabel `<track name>` [options]`
+` bin/wig-to-json.pl --wig <wig file> --tracklabel <track name> [options]`
 
 Hint: If you are using this type of track to plot a measure of a prediction's quality, where the range of possible quality scores is from some lowerbound to some upperbound (for instance, between 0 and 1), you can specify these bounds with the max and min options.
 
@@ -1177,7 +1177,7 @@ This script inputs a single base pairing track into JBrowse. A base pairing trac
 
 ### Basic usage
 
-`bin/draw-basepair-track.pl --gff `<gff file>` --tracklabel `<track name>` [options]`
+`bin/draw-basepair-track.pl --gff <gff file> --tracklabel <track name> [options]`
 
 [600px|center|thumb|Summary of draw-basepair-track.pl options.](/File:Basepair-options.png "wikilink")
 
@@ -1346,10 +1346,12 @@ Because of JavaScript's same-origin security policy, if data files shown in JBro
 
 Example wide-open CORS configuration for Apache:
 
-` `<IfModule mod_headers.c>
-`   Header onsuccess set Access-Control-Allow-Origin *`
-`   Header onsuccess set Access-Control-Allow-Headers X-Requested-With,Range`
-` `</IfModule>
+```
+ <IfModule mod_headers.c>
+   Header onsuccess set Access-Control-Allow-Origin *
+   Header onsuccess set Access-Control-Allow-Headers X-Requested-With,Range
+ </IfModule>
+```
 
 The CORS Range header is needed to support loading byte-range pieces of BAM, VCF, and other large files from Remote URLs. If you receive an error that says "Unable to fetch <your file>" using Remote URLs, then check to make sure that the proper CORS settings are enabled on the server that you are loading the file from.
 
@@ -1471,7 +1473,7 @@ which, when URI-escaped and put in the query string, looks like:
 
 in dot-notation, the second number is the order of the feature object in the JSONArray:
 
-`   addFeatures.`<featurenumber>`.`<values>
+`   addFeatures.<featurenumber>.<values>`
 
 e.g.
 
