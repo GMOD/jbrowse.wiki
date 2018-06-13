@@ -272,29 +272,29 @@ For a full list of the options supported by flatfile-to-json.pl, run it with the
 
 Example
 
-`
-         flatfile-to-json.pl                                                         \
-             ( --gff <GFF3 file> | --bed <BED file> | --gbk <GenBank file> )         \
-             --trackLabel <track identifier>                                         \
-             [ --trackType <JS Class> ]                                              \
-             [ --out <output directory> ]                                            \
-             [ --key <human-readable track name> ]                                   \
-             [ --className <CSS class name for displaying features> ]                \
-             [ --urltemplate "http://example.com/idlookup?id={id}" ]                 \
-             [ --arrowheadClass <CSS class> ]                                        \
-             [ --noSubfeatures ]                                                     \
-             [ --subfeatureClasses '{ JSON-format subfeature class map }' ]          \
+```
+         flatfile-to-json.pl \
+             ( --gff <GFF3 file> | --bed <BED file> | --gbk <GenBank file> ) \
+             --trackLabel <track identifier>                                 \
+             [ --trackType <JS Class> ]                                      \
+             [ --out <output directory> ]                                    \
+             [ --key <human-readable track name> ]                           \
+             [ --className <CSS class name for displaying features> ]        \
+             [ --urltemplate "http://example.com/idlookup?id={id}" ]         \
+             [ --arrowheadClass <CSS class> ]                                \
+             [ --noSubfeatures ]                                             \
+             [ --subfeatureClasses '{ JSON-format subfeature class map }' ]  \
              [ --clientConfig '{ JSON-format style configuration for this track }' ] \
-             [ --config '{ JSON-format extra configuration for this track }' ]       \
-             [ --thinType <BAM -thin_type> ]                                         \
-             [ --thicktype <BAM -thick_type>]                                        \
-             [ --type <feature types to process> ]                                   \
-             [ --nclChunk <chunk size for generated NCLs> ]                          \
-             [ --compress ]                                                          \
-             [ --sortMem <memory in bytes to use for sorting> ]                      \
+             [ --config '{ JSON-format extra configuration for this track }' ] \
+             [ --thinType <BAM -thin_type> ]                                 \
+             [ --thicktype <BAM -thick_type>]                                \
+             [ --type <feature types to process> ]                           \
+             [ --nclChunk <chunk size for generated NCLs> ]                  \
+             [ --compress ]                                                  \
+             [ --sortMem <memory in bytes to use for sorting> ]              \
              [ --maxLookback <maximum number of features to buffer in gff3 files> ]  \
-             [ --nameAttributes "name,alias,id" ]                                    \
-`
+             [ --nameAttributes "name,alias,id" ]                            \
+```
 
 The --trackLabel parameter is the only required parameter, and is the "id" to refer to your track by. The displayed name is also whatever --trackLabel is unless --key is specified, in which case, whatever --key is will be used as the displayed name.
 
@@ -349,7 +349,7 @@ JBrowse HTMLFeatures tracks, the default legacy track type for range-based featu
 |`description`|Comma-separated list of fields in which to look for the description of a feature. Case-insensitive. If set to `false` or `null`, no feature description will be shown. Defaults to 'note, description'.|
 |`maxDescriptionLength`|Maximum length, in characters, for displayed feature descriptions.|
 |`minSubfeatureWidth`|Minimum width, in pixels, of the *top-level* feature for JBrowse to attempt to display its subfeatures. Default 6.|
-|`menuTemplate`|Optional menu configuration for right-click menus on features. Can be as large and complicated as you want. See [\#Customizing_Right-click_Context_Menus](/#Customizing_Right-click_Context_Menus "wikilink") below. If set to null or false, disables feature right-click menus.|
+|`menuTemplate`|Optional menu configuration for right-click menus on features. Can be as large and complicated as you want. See [Customizing_Right-click_Context_Menus](#customizing-right-click-context-menus "wikilink") below. If set to null or false, disables feature right-click menus.|
 |`hooks→create`|JavaScript function that creates the parent feature HTML element and returns it. By default this is: `function(track,feature) { return document.createElement('div'); }`, which creates an HTML `div` element.|
 |`hooks→modify`|JavaScript function that can be used to modify the feature HTML element in any way desired. If set, the function is called with the track object, feature object, and feature HTML element as arguments (signature: `function(track, feature, featDiv)`).|
 |`style→featureScale`|Minimum zoom scale (pixels/basepair) for displaying individual features in the track. Not set by default, and overrides the `maxFeatureScreenDensity`.|
