@@ -488,12 +488,14 @@ In JBrowse 1.11.5, some additional customizations to the pop-up boxes were added
 
 1. The ability to access the feature data was added to the callback signature of the fmtDetailValue_\* functions. Example:
 
-`fmtDetailValue_Name = function(name, feature) {`
-`    /* only add links to the top-level feature */`
-`    if(feature.get('type')=='mRNA') {`
-`        return name + ' [<a href=http://www.ncbi.nlm.nih.gov/gquery/?term='+name+'>Search NCBI</a>]';`
-`    }`
-`  }`
+```
+fmtDetailValue_Name = function(name, feature) {
+    /* only add links to the top-level feature */
+    if(feature.get('type')=='mRNA') {
+        return name + ' [<a href=http://www.ncbi.nlm.nih.gov/gquery/?term='+name+'>Search NCBI</a>]';
+    }
+  }
+```
 
 2. The ability to customize the 'About track' popups was added. These callbacks are named fmtMetaValue_\* and fmtMetaField_\*
 
@@ -523,16 +525,16 @@ In the example configuration below, left-clicks on features will open an embedde
    ...
 ~~~~
 
-For details on all the options supported by **onClick**, see [Click Configuration Options](/#Click_Configuration_Options "wikilink").
+For details on all the options supported by **onClick**, see [Click Configuration Options](#click-configuration-options "wikilink").
 
 Note: the style→linkTemplate variable can also be used to specify a URL for left-click on features, but this is a legacy option.
 
 Customizing Mouse-over behavior
 -------------------------------
 
-The onClick-\>label attribute from the [previous section](/#Customizing_Left-click_Behavior "wikilink") is used as the mouse-over description for features on the HTMLFeatures and CanvasFeatures tracks.
+The onClick→label attribute from the [previous section](#customizing-left-click-behavior "wikilink") is used as the mouse-over description for features on the HTMLFeatures and CanvasFeatures tracks.
 
-In JBrowse 1.11.6, the onClick-\>label attribute was extended further to allow the mouse-over description to be customized using callbacks and template strings.
+In JBrowse 1.11.6, the onClick→label attribute was extended further to allow the mouse-over description to be customized using callbacks and template strings.
 
 Example for CanvasFeatures, allows full HTML tooltips. Here the {name} template is automatically filled in with the feature info:
 
@@ -544,10 +546,7 @@ Example for CanvasFeatures, allows full HTML tooltips. Here the {name} template 
     }
 ~~~~
 
-Example for HTMLFeatures, which only allows plain text descriptions but can support newlines (essentially uses
-
-<div title="...">
-for mouseover).
+Example for HTMLFeatures, which only allows plain text descriptions but can support newlines (essentially uses \<div title="..."\> for mouseover).
 
 ~~~~ {.javascript}
     "onClick": {
