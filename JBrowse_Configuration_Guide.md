@@ -74,7 +74,7 @@ The JSON configuration format was the first format supported by JBrowse, and is 
 
 As an example, the trackList.json file might have something like this. Here is an example of a BAM track
 
-```json
+```
 {
  "tracks": [
    {
