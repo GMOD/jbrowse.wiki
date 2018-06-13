@@ -707,7 +707,7 @@ Alternatively, if you are using tracks.conf format, you can build a menuTemplate
 ```
 This results in a context menu like the one pictured below.
 
-[600px|center|thumb|The context menu with default items included.](http://gmod.org/mediawiki/images/thumb/0/0b/Menu-customization2.png/600px-Menu-customization2.png)
+![600px|center|thumb|The context menu with default items included.](http://gmod.org/mediawiki/images/thumb/0/0b/Menu-customization2.png/600px-Menu-customization2.png)
 
 Note: You'll note in the above that "placeholder" menu items are put in place to prevent the default "View details" from being overwritten. There are some caveats with regards to these placeholder items. You can't rearrange them or choose which ones you want. You can only overwrite them. Custom items will overwrite the default ones one-by-one.
 
