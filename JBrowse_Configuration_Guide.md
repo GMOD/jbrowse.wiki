@@ -672,6 +672,7 @@ This configuration results in a context menu like the one pictured below. For de
 
 ![The context menu rendered from this example configuration.](http://gmod.org/wiki/File:Jbrowse_rightclick.png)
 
+<img src="http://gmod.org/wiki/File:Jbrowse_rightclick.png">
 
 [800px|center|thumb|The context menu rendered from this example configuration.](/File:Jbrowse_rightclick.png "wikilink")
 
