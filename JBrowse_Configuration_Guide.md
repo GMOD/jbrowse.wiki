@@ -445,7 +445,7 @@ style.color = function( feature, variableName, glyphObject, track ) { 
     return track.config.variantIsHeterozygous(feature) ? 'red' : 'blue'; 
   }
 ```
-Note: the multiline callbacks are only enabled in the tracks.conf form. See [Text Configuration Format (.conf)](/#Text_Configuration_Format_.28.conf.29 "wikilink") for more considerations about this format.
+Note: the multiline callbacks are only enabled in the tracks.conf form. See [Text Configuration Format (.conf)](#text-configuration-format-28conf29 "wikilink") for more considerations about this format.
 
 Generic Track Configuration Options
 -----------------------------------
