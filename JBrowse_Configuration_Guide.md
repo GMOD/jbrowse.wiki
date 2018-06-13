@@ -578,101 +578,95 @@ Configuring Summary Histograms
 Canvas-based feature tracks (CanvasFeatures) support an optional `histograms` configuration subsection that can contain a definition for a second datastore that holds quantitative data (usually either coverage depth or feature density) to be displayed when zoomed further out than `featureScale` (or if `featureScale` is not set, the scale determined by the store's feature density divided by `maxFeatureScreenDensity`). This is often used for BAM coverage on Alignments2 tracks using the `histograms.urlTemplate` and `histograms.storeClass` arguments.
 
 Example track
-
-`[ tracks.mytrack ]`
-`histograms.storeClass = JBrowse/Store/SeqFeature/BigWig`
-`histograms.urlTemplate = coverage.bw`
-`storeClass = JBrowse/Store/SeqFeature/BAM`
-`urlTemplate = file.bam`
-`type = Alignments2`
+```
+[ tracks.mytrack ]
+histograms.storeClass = JBrowse/Store/SeqFeature/BigWig
+histograms.urlTemplate = coverage.bw
+storeClass = JBrowse/Store/SeqFeature/BAM
+urlTemplate = file.bam
+type = Alignments2
+```
 
 Customizing Right-click Context Menus
 -------------------------------------
 
 Feature tracks can be configured to display a context menu of options when a user right-clicks a feature item. Here is an example of a track configured with a multi-level right-click context menu:
-
-`     {`
-`        "feature" : [`
-`           "match"`
-`        ],`
-`        "track" : "Alignments",`
-`        "category" : "Alignments",`
-`        "class" : "feature4",`
-`        "key" : "Example alignments",`
-`        "hooks": {`
-`            "modify": "function( track, feature, div ) { div.style.height = (Math.random()*10+8)+'px';  div.style.backgroundColor = ['green','blue','red','orange','purple'][Math.round(Math.random()*5)];}"`
-`        },`
-`        "menuTemplate" : [`
-`            {`
-`              "label" : "Item with submenu",`
-`              # hello this is a comment`
-`              "children" : [`
-`              {`
-`                "label" : "Check gene on databases",`
-`                "children" : [`
-`                {`
-`                  "label" : "Query trin for {name}",`
-`                  "iconClass" : "dijitIconBookmark",`
-`                  "action": "newWindow",`
-`                  "url" : "`[`http://wiki.trin.org.au/{name}`](http://wiki.trin.org.au/{name})`-{start}-{end}"`
-`                },`
-`                {`
-`                "label" : "Query example.com for {name}",`
-`                "iconClass" : "dijitIconSearch",`
-`                "url" : "`[`http://example.com/{name}`](http://example.com/{name})`-{start}-{end}"`
-`                }`
-`                ]`
-`              },`
-`              { "label" : "2nd child of demo" },`
-`              { "label" : "3rd child: this is a track" }`
-`            ]`
-`            },`
-`            {`
-`              "label" : "Open example.com in an iframe popup",`
-`              "title" : "The magnificent example.com (feature {name})",`
-`              "iconClass" : "dijitIconDatabase",`
-`              "action": "iframeDialog",`
-`              "url" : "`[`http://www.example.com?featurename`](http://www.example.com?featurename)`={name}"`
-`            },`
-`            {`
-`              "label" : "Open popup with XHR HTML snippet (btw this is feature {name})",`
-`              "title": "function(track,feature,div) { return 'Random XHR HTML '+Math.random()+' title!'; }",`
-`              "iconClass" : "dijitIconDatabase",`
-`              "action": "xhrDialog",`
-`              "url" : "sample_data/test_snippet.html?featurename={name}:{start}-{end}"`
-`            },`
-`            {`
-`              "label" : "Open popup with content snippet (btw this is feature {name})",`
-`              "title": "function(track,feature,div) { return 'Random content snippet '+Math.random()+' title!'; }",`
-`              "iconClass" : "dijitIconDatabase",`
-`              "action": "contentDialog",`
-`              "content" : "function(track,feature,div) { return '`
-
-<h2>
-{name}
-
-</h2>
-This is some test content about feature {name}!
-
-This message brought to you by the number <span style=\"font-size: 300%\">'+Math.round(Math.random()\*100)+'</span>.
-
-`            },`
-`            {`
-`              "label" : "function(track,feature,div) { return 'Run a JS callback '+Math.random()+' title!'; }",`
-`              "iconClass" : "dijitIconDatabase",`
-`              "action": "function( evt ){ alert('Hi there! Ran the callback on feature '+this.feature.get('name')); }"`
-`            },`
-`            {`
-`              "label": "Create a url with a callback",`
-`              "action": "iframeDialog",`
-`              "iconClass": "dijitIconDatabase",`
-`              "title": "Create a url with a callback",`
-`              "url": "function(track,feature) { return`
-`                  '`[`http://www.example.com?refseq`](http://www.example.com?refseq)`='+track.refSeq.name`
-`                  +'&featurename='+feature.get('name')+'&start='+feature.get('start')+'&end='+feature.get('end'); }"`
-`             },`
-`        ]`
-`     }`
+```
+     {
+        "feature" : [
+           "match"
+        ],
+        "track" : "Alignments",
+        "category" : "Alignments",
+        "class" : "feature4",
+        "key" : "Example alignments",
+        "hooks": {
+            "modify": "function( track, feature, div ) { div.style.height = (Math.random()*10+8)+'px';  div.style.backgroundColor = ['green','blue','red','orange','purple'][Math.round(Math.random()*5)];}"
+        },
+        "menuTemplate" : [
+            {
+              "label" : "Item with submenu",
+              # hello this is a comment
+              "children" : [
+              {
+                "label" : "Check gene on databases",
+                "children" : [
+                {
+                  "label" : "Query trin for {name}",
+                  "iconClass" : "dijitIconBookmark",
+                  "action": "newWindow",
+                  "url" : "http://wiki.trin.org.au/{name}-{start}-{end}"
+                },
+                {
+                "label" : "Query example.com for {name}",
+                "iconClass" : "dijitIconSearch",
+                "url" : "http://example.com/{name}-{start}-{end}"
+                }
+                ]
+              },
+              { "label" : "2nd child of demo" },
+              { "label" : "3rd child: this is a track" }
+            ]
+            },
+            {
+              "label" : "Open example.com in an iframe popup",
+              "title" : "The magnificent example.com (feature {name})",
+              "iconClass" : "dijitIconDatabase",
+              "action": "iframeDialog",
+              "url" : "http://www.example.com?featurename={name}"
+            },
+            {
+              "label" : "Open popup with XHR HTML snippet (btw this is feature {name})",
+              "title": "function(track,feature,div) { return 'Random XHR HTML '+Math.random()+' title!'; }",
+              "iconClass" : "dijitIconDatabase",
+              "action": "xhrDialog",
+              "url" : "sample_data/test_snippet.html?featurename={name}:{start}-{end}"
+            },
+            {
+              "label" : "Open popup with content snippet (btw this is feature {name})",
+              "title": "function(track,feature,div) { return 'Random content snippet '+Math.random()+' title!'; }",
+              "iconClass" : "dijitIconDatabase",
+              "action": "contentDialog",
+              "content" : "function(track,feature,div) { return ' 
+ \<h2\>{name}\<\/h2\> This is some test content about feature {name}!  This message brought to you by the number \<span style=\"font-size: 300%\"\>'+Math.round(Math.random()\*100)+'\<\/span\>.  
+            },
+            {
+              "label" : "function(track,feature,div) { return 'Run a JS callback '+Math.random()+' title!'; }",
+              "iconClass" : "dijitIconDatabase",
+              "action": "function( evt ){ alert('Hi there! Ran the callback on feature '+this.feature.get('name')); }"
+            },
+            {
+              "label": "Create a url with a callback",
+              "action": "iframeDialog",
+              "iconClass": "dijitIconDatabase",
+              "title": "Create a url with a callback",
+              "url": "function(track,feature) { return
+                  '`[`http://www.example.com?refseq`](http://www.example.com?refseq)`='+track.refSeq.name
+                  +'&featurename='+feature.get('name')+'&start='+feature.get('start')+'&end='+feature.get('end'); }"
+             },
+        ]
+     }
+```
 
 This configuration results in a context menu like the one pictured below. For details on what each of the options supported by menu items does, see [\#Click Configuration Options](/#Click_Configuration_Options "wikilink").
 
