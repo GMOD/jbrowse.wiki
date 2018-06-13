@@ -869,8 +869,6 @@ Like the other alignment tracks, base mismatches are displayed based on the cont
 
 ![800px|thumb|center|A SNPCoverage track with corresponding Alignments2 track.](http://gmod.org/mediawiki/images/7/78/JBrowse_SNP_Coverage.png)
 
-[800px|thumb|center|A SNPCoverage track with corresponding Alignments2 track.](/File:JBrowse_SNP_Coverage.png "wikilink")
-
 ### Example SNPCoverage Configuration
 
 In your data/tracks.conf file:
@@ -892,6 +890,8 @@ Introduced in JBrowse 1.7.0, `Alignments` tracks are an HTML-based track type fo
 They display everything that `Alignments2` tracks do, plus they support the same configuration options as feature tracks, including advanced clicking behavior, feature modification callbacks, and so forth. The price of this additional capability is that `Alignments` tracks are **significantly slower** when used with dense data such as deep BAM alignments.
 
 `Alignments2` is recommended over `Alignments` for most users.
+
+![center|1124px|border|JBrowse displaying short-read alignments](http://gmod.org/mediawiki/images/7/7e/JBrowse_alignment_and_coverage.png)
 
 [center|1124px|border|alt=JBrowse displaying short-read alignments](/File:JBrowse_alignment_and_coverage.png "wikilink")
 
