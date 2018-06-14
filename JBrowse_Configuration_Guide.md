@@ -1899,7 +1899,7 @@ JBrowse supports some other configuration variables that customize the overall b
 |`highResoutionMode`|Enable high-resolution canvas rendering. Can be "auto", "disabled", or a numeric specifying a scaling factor. Default "disabled". Added in JBrowse 1.11.4.|
 |`documentDomain`|Set the document.domain property which can assist when JBrowse is in embedded mode and needs to set the same-origin policy. Added in JBrowse 1.11.3.|
 |`shareLink`|Enable or disable the share link button. Default: true. Can be 0 or false.|
-|`shareURL`|A customized shareURL for the share link button. This can be helpful for an iframe embedding to have the share link point to the page embedding the iframe. A customized example could be "function(browser){ return '<http://myinstance.com/?loc>='+browser.view.visibleRegionLocString(); }"|
+|`shareURL`|A customized shareURL for the share link button. This can be helpful for an iframe embedding to have the share link point to the page embedding the iframe. A customized example could be "function(browser){ return 'http://myinstance.com/?loc='+browser.view.visibleRegionLocString(); }"|
 |`aboutThisBrowser→title`|Title for the "About" popup.|
 |`aboutThisBrowser→description`|Custom content for the "About" popup.|
 |`maxRecentTracks`|Max length of the recent tracks menu. Default: 10|
@@ -1917,7 +1917,7 @@ JBrowse supports some other configuration variables that customize the overall b
 |`quickHelp→href`|Sets the content of the help dialog using XHR to retrieve content.|
 |`quickHelp→title`|Sets the title of the help dialog. Note: other dijit Dialog parameter can also be passed to quickHelp, these are just the basics.|
 |`exactReferenceSequenceNames`|Disables the regularizeReferenceSequence routine. Default: false|
-|`refSeqs`|A custom URL for your refSeqs.json file (or a webservice returning something in refSeqs.json format). Example: "<http://mysite/refseqs.json>". Can also be a URL for a FASTA index file in 1.12.0+.|
+|`refSeqs`|A custom URL for your refSeqs.json file (or a webservice returning something in refSeqs.json format). Example: "http://mysite/refseqs.json". Can also be a URL for a FASTA index file in 1.12.0+.|
 |`alwaysOnTracks`|Comma-separated list of track \*labels\* to always show when the browser is opened. Example: "snps,genes,alignments".|
 |`classicMenu`|Boolean to use classic menu style (File) menu. Added in 1.12.0|
 |`hideGenomeOptions`|Boolean - Hide the options for opening a sequence file. Added in 1.12.0|
@@ -1951,47 +1951,47 @@ Example Dataset Switching Configuration
 In a global config, like jbrowse.conf, you can add the "list of datasets"
 
 in `jbrowse.conf`:
-
-`[datasets.volvox]`
-`url  = ?data=sample_data/json/volvox`
-`name = Volvox Example`
-`[datasets.modencode]`
-`url  = ?data=sample_data/json/modencode`
-`name = MODEncode Example`
-`[datasets.yeast]`
-`url  = ?data=sample_data/json/yeast`
-`name = Yeast Example`
-
+```
+[datasets.volvox]
+url  = ?data=sample_data/json/volvox
+name = Volvox Example
+[datasets.modencode]
+url  = ?data=sample_data/json/modencode
+name = MODEncode Example
+[datasets.yeast]
+url  = ?data=sample_data/json/yeast
+name = Yeast Example
+```
 Then add the "dataset_id" to the tracks.conf file for your individual data directories
 
 in `sample_data/json/volvox/tracks.conf`:
-
-`   [general]`
-`   dataset_id = volvox`
-
+```
+   [general]
+   dataset_id = volvox
+```
 in `sample_data/json/modencode/tracks.conf`:
-
-`   [general]`
-`   dataset_id = modencode`
-
+```
+   [general]
+   dataset_id = modencode
+```
 in `sample_data/json/yeast/tracks.conf`:
-
-`   [general]`
-`   dataset_id = yeast`
-
+```
+   [general]
+   dataset_id = yeast
+```
 You can see that the dataset_id corresponds to whatever is inside the declaration, e.g. when it says [datasets.yeast], yeast is the ID.
 
 Note that it is also possible to put the "list of datasets" in a tracks.conf file instead of the jbrowse.conf file if you prefer to store all your configs in track specific directories. Then you just paste the same "list of datasets" in all your dataset directories.
 
 For example, having this code in tracks.conf
-
-`   [general]`
-`   dataset_id = fish1`
-`   [datasets.fish1]`
-`   name = Fish genome 1.0`
-`   [datasets.fish2]`
-`   name = Fish genome 2.0`
-
+```
+   [general]
+   dataset_id = fish1
+   [datasets.fish1]
+   name = Fish genome 1.0
+   [datasets.fish2]
+   name = Fish genome 2.0
+```
 Will populate the dataset selector with Fish 1 and 2 and display the name of Fish 1 in the genome area. This is just in contrast to putting the datasets configuration in jbrowse.conf and the dataset_id in the individual data directories (e.g. all the datasets configs are copied to each data directory)
 
 Anonymous Usage Statistics
