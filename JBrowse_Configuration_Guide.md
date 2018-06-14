@@ -1402,7 +1402,7 @@ JBrowse's default index.html file provides a number of options for changing the 
 
 Basic syntax:
 ```
-http:\/\/\<server\>\/\<path to jbrowse\>?loc=\<location string\>&tracks=\<tracks to show\>
+http://<server>/<path to jbrowse>?loc=<location string>&tracks=<tracks to show>
 ```
 data
 ----
