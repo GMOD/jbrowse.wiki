@@ -1462,7 +1462,7 @@ Available in JBrowse 1.10.0 and above. This variable accepts feature data in JSO
 
 which, when URI-escaped and put in the query string, looks like:
 
-``    addFeatures=%5B%7B%20%22seq_id%22%3A%22ctgA%22%2C%20%22start%22%3A%20123%2C%20%22end%22%3A%20456%2C%20%22name%22%3A%20%22MyBLASTHit%22%7D%5D` ``
+`    addFeatures=%5B%7B%20%22seq_id%22%3A%22ctgA%22%2C%20%22start%22%3A%20123%2C%20%22end%22%3A%20456%2C%20%22name%22%3A%20%22MyBLASTHit%22%7D%5D`
 
 in dot-notation, the second number is the order of the feature object in the JSONArray:
 
@@ -1474,7 +1474,7 @@ e.g.
 
 Developers integrating JBrowse into larger project may find this feature useful for displaying results from other non-JavaScript-based applications (such as web BLAST tools) in JBrowse.
 
-Features added to JBrowse in this way are available in a special data store named \`url\`, which can be specified in a track configuration by adding \`"store":"url"\`.
+Features added to JBrowse in this way are available in a special data store named `url`, which can be specified in a track configuration by adding `"store":"url"`.
 
 addTracks
 ---------
@@ -1497,13 +1497,13 @@ addStores
 ---------
 
 This variable accepts store configurations in JSON format to be added to the stores already in the JBrowse configuration, in the form:
-
-`   { "uniqueStoreName": {`
-`         "type":"JBrowse/Store/SeqFeature/GFF3",`
-`         "urlTemplate": "url/of/my/file.gff3"`
-`     }`
-`   }`
-
+```
+   { "uniqueStoreName": {
+         "type":"JBrowse/Store/SeqFeature/GFF3",
+         "urlTemplate": "url/of/my/file.gff3"
+     }
+   }
+```
 which, when URI-escaped and put in the query string, looks like:
 
 `   addStores=%7B%22uniqueStoreName%22%3A%7B%22type%22%3A%22JBrowse%2FStore%2FSeqFeature%2FGFF3%22%2C%22urlTemplate%22%3A%22url%2Fof%2Fmy%2Ffile.gff3%22%7D%7D`
@@ -1514,9 +1514,9 @@ using [dot notation](https://github.com/rhalff/dot-object). See release-notes.tx
 
 One example is to use addStores combined with addTracks to dynamically load a remote file. Thanks to vkrishna for the example
 
-`   addStores={"url":{"type":"JBrowse/Store/SeqFeature/GFF3","urlTemplate":"`[`http://host/genes.gff`](http://host/genes.gff)`"}}&addTracks=[{"label":"genes","type":"JBrowse/View/Track/CanvasFeatures","store":"url"}]`
+`   addStores={"url":{"type":"JBrowse/Store/SeqFeature/GFF3","urlTemplate":"http://host/genes.gff"}}&addTracks=[{"label":"genes","type":"JBrowse/View/Track/CanvasFeatures","store":"url"}]`
 
-Another example if you want to not provide the entire URL to the store (e.g. provide a path relative to data directory instead of <http://host/genes.gff>) is to use a combination of the baseUrl and the {dataRoot} variables. This example adds a VCF track:
+Another example if you want to not provide the entire URL to the store (e.g. provide a path relative to data directory instead of http://host/genes.gff) is to use a combination of the baseUrl and the {dataRoot} variables. This example adds a VCF track:
 
 `    addStores={"mystore":{"type":"JBrowse/Store/SeqFeature/VCFTabix","baseUrl":".","urlTemplate":"{dataRoot}/combined.vcf.gz"}}&addTracks=[{"label":"variants","type":"JBrowse/View/Track/CanvasVariants","store":"mystore"}]`
 
@@ -1524,14 +1524,14 @@ In dot-notation:
 
 `   addStores.mystore.type=JBrowse/Store/SeqFeature/VCFTabix&addStores.mystore.baseUrl=.&addStores.mystore.urlTemplate="{dataRoot}/combined.vcf.gz"&addTracks.mystore.label=variants&addTracks.mystore.type=Browse/View/Track/CanvasVariants`
 
-Thanks to biojiangke for inquiring about the above example
+Thanks to biojiangke for inquiring about the above example.
 
 addBookmarks
 ------------
 
 Bookmarks are available in JBrowse starting in 1.12.2, which allows you to add static coloured overlays to specific regions of the genome.
 
-This variable accepts [track bookmarks](/#Bookmarking_Regions "wikilink") (similar to highlights) in JSON format to be added to the tracks already in the JBrowse configuration, in the form:
+This variable accepts [track bookmarks](#bookmarking-regions "wikilink") (similar to highlights) in JSON format to be added to the tracks already in the JBrowse configuration, in the form:
 
 `   [{"start":5500,"end":6000,"color": "rgba(190,50,50,0.5)","ref": "ctgB"}]`
 
@@ -1544,18 +1544,19 @@ using [dot notation](https://github.com/rhalff/dot-object). See release-notes.tx
 `   addBookmarks.start=5500&addBookmarks.end=6000&addBookmarks.color="rgba(190,50,50,0.5)"&addBookmarks.ref=ctgB`
 
 Bookmarks can also be manually added to the configuration, e.g. tracks.conf:
-
-`   [ bookmarks ]                                                                                                                                          `
-`   features+= json:{"start":5000,"end":5750,"color": "rgba(190,50,50,0.5)","ref": "ctgB"}                                                                 `
-`   features+= json:{"start":5500,"end":6000,"color": "rgba(190,50,50,0.5)","ref": "ctgB"}                                                                 `
+```
+   [ bookmarks ]
+   features+= json:{"start":5000,"end":5750,"color": "rgba(190,50,50,0.5)","ref": "ctgB"}
+   features+= json:{"start":5500,"end":6000,"color": "rgba(190,50,50,0.5)","ref": "ctgB"}
+```
 
 They can also be retrieved from a remote "bookmark API", which receives a query parameter "sequence" for the current refseq and returns data in the JSON format similar to above
 
-`   bookmarkService=`[`http://yourbookmarkservice.com/jbrowseBookmark`](http://yourbookmarkservice.com/jbrowseBookmark)
+`   bookmarkService=http://yourbookmarkservice.com/jbrowseBookmark`
 
 An example appears in the Volvox example, on ctgB.
 
-[<File:JBrowse_bookmarks_example_a.png>](/File:JBrowse_bookmarks_example_a.png "wikilink")
+![JBrowse_bookmarks_example_a.png>](http://gmod.org/mediawiki/images/6/68/JBrowse_bookmarks_example_a.png)
 
 Embedded mode
 -------------
