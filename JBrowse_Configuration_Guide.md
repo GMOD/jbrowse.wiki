@@ -1717,7 +1717,7 @@ By default, only "{ref}", "{start}", and "{end}" are available for interpolating
     }
 ~~~~
 
-The variable interpolation can also be used to refer to functions that are defined in external files (see [Including external files and functions](/#Including_external_files_and_functions_in_trackList.json "wikilink")).
+The variable interpolation can also be used to refer to functions that are defined in external files (see [Including external files and functions](#including-external-files-and-functions-in-trackListjson "wikilink")).
 
 Track Metadata
 ==============
@@ -1810,18 +1810,18 @@ trackMetadata.sources - array of metadata source objects
 
 Each source can have
 
-`url - a URL (relative to JBrowse root directory, or absolute URL)`
-`type - can be CSV, JSON or something else. inferred from the filename of the URL if none specified`
-`storeClass - can be any store class, defaults to 'dojox/data/CsvStore' for CSV type and 'dojox/data/JsonRestStore' for JSON type`
+-url - a URL (relative to JBrowse root directory, or absolute URL)
+-type - can be CSV, JSON or something else. inferred from the filename of the URL if none specified
+-storeClass - can be any store class, defaults to 'dojox/data/CsvStore' for CSV type and 'dojox/data/JsonRestStore' for JSON type
 
 Example:
-
-` "trackMetadata": {`
-`     "sources": [`
-`          { "type": "csv", "url":  "data/myTrackMetaData.csv" }`
-`     ]`
-` }`
-
+```
+ "trackMetadata": {
+     "sources": [
+          { "type": "csv", "url":  "data/myTrackMetaData.csv" }
+     ]
+ }
+```
 This would load data/myTrackMetaData.csv, e.g. from your data folder. Note trackMetadata blocks can be specified in the trackList.json or a global config file
 
 Faceted Track Selector
