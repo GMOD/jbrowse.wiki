@@ -1566,7 +1566,7 @@ JBrowse's included `index.html` file supports three URL query arguments that can
 The three parameters used for this are `nav`, `tracklist`, `menu` and `overview`. If any of these are set to 0, that part of the JBrowse interface is hidden.
 
 For example, you could put the embedded-mode JBrowse in an iframe, like this:
-
+```
 <html>
 <head>
 <title>
@@ -1580,13 +1580,13 @@ Embedded Volvox JBrowse
 
 </h1>
 <div style="width: 400px; margin: 0 auto;">
-`       `<iframe style="border: 1px solid black" src="../../index.html?data=sample_data/json/volvox&tracklist=0&nav=0&overview=0&tracks=DNA%2CExampleFeatures%2CNameTest%2CMotifs%2CAlignments%2CGenes%2CReadingFrame%2CCDS%2CTranscript%2CClones%2CEST" width="300" height="300">
-`       `</iframe>
-`     `
+       <iframe style="border: 1px solid black" src="../../index.html?data=sample_data/json/volvox&tracklist=0&nav=0&overview=0&tracks=DNA%2CExampleFeatures%2CNameTest%2CMotifs%2CAlignments%2CGenes%2CReadingFrame%2CCDS%2CTranscript%2CClones%2CEST" width="300" height="300">
+       </iframe>
 
 </div>
 </body>
 </html>
+```
 Note that if you are embedding with an iframe, it can be useful to keep the functionality that jbrowse has to update the URL bar in the parent frame. See this FAQ entry for details <http://gmod.org/wiki/JBrowse_FAQ#How_can_I_get_jbrowse_to_update_the_URL_of_a_parent_page_when_jbrowse_is_inside_of_an_iframe>
 
 Data Export
