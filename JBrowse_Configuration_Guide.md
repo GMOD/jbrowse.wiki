@@ -2040,7 +2040,7 @@ Using JBrowse with Existing Databases
 
 The JBrowse formatting tools `biodb-to-json.pl` and `prepare-refseq.pl` can extract data from existing databases that are supported by BioPerl `Bio::DB::*` adapters, such as GBrowse databases created by bp_seqfeature_load.pl, or Chado databases. Both tools accepts a configuration file in JSON format that contains the details about how to connect to a given database, and which data to extract from it, and which JBrowse feature tracks to create to display the data.
 
-For example, to extract data from a [Chado](/Chado "wikilink") schema in PostgreSQL, one might start with a configuration like:
+For example, to extract data from a [Chado](http://gmod.org/wiki/Chado) schema in PostgreSQL, one might start with a configuration like:
 
      {
        "description": "D. melanogaster (release 5.37)",
@@ -2058,6 +2058,7 @@ In the database source name (dsn) argument, 'dbi:Pg' indicates that you are usin
 
 Here is a sample configuration file, usable with `biodb-to-json.pl` and `prepare-refseqs.pl`, with each line explained. Note that, in order for this config file to work, it would be necessary to remove the grey comments (since JSON does not support them). Also, notice that the config file is divided into two parts, a header section that contains information about the database, and a body section that contains information about the feature tracks.
 
+***FIXME***
 `{`
 `  `<span style="color:#888888">`This is the header. It contains information about the database.`</span>
 `   `<span style="color:#888888">`description: a brief textual description of the data source.`</span>
@@ -2133,6 +2134,7 @@ Here is a sample configuration file, usable with `biodb-to-json.pl` and `prepare
 `    }`
 `  ]`
 `}`
+***FIXME***
 
 Configure a Loading Page
 ------------------------
@@ -2178,41 +2180,41 @@ Configuring track locations with Apache
 ---------------------------------------
 
 Files do not have to be in the default location. They can be in different locations, such as a mounted filesystem, using apache.
-
-`   `<VirtualHost #:443>
-`       Alias /genomes /data/share/web_public/jbrowse_ucschg19/genomes`
-`       Alias /ucschg19 /data/share/web_public/jbrowse_ucschg19/reference_data`
-`   `</VirtualHost>
-
+```
+   <VirtualHost #:443>
+       Alias /genomes /data/share/web_public/jbrowse_ucschg19/genomes
+       Alias /ucschg19 /data/share/web_public/jbrowse_ucschg19/reference_data
+   </VirtualHost>
+```
 and then your trackList.json
-
-`{`
-`  "tracks" : [`
-`     {`
-`        "style" : {`
-`           "className" : "generic_parent",`
-`           "featureCss" : "background-color: #1400fa; height: 6px;",`
-`           "histCss" : "background-color: #1400fa;"`
-`        },`
-`        "hooks" : {`
-`           "modify" : "function(track, feat, elem) {\n    var fType = feat.get(\"Type\");\n    if (fType) {\n        elem.className = \"basic\";\n        switch (fType) {\n        case \"CDS\":\n        case \"thick\":\n            elem.style.height = \"10px\";\n            elem.style.marginTop = \"-3px\";\n            break;\n        case \"UTR\":\n        case \"thin\":\n            elem.style.height = \"6px\";\n            elem.style.marginTop = \"-1px\";\n            break;\n        }\n        elem.style.backgroundColor = \"#1400fa\";\n    }\n}\n"`
-`        },`
-`        "key" : "ucscGenePfam",`
-`        "urlTemplate" : "/ucschg19/tracks/ucscGenePfam/{refseq}/trackData.json",`
-`        "compress" : 0,`
-`        "label" : "ucscGenePfam",`
-`        "type" : "FeatureTrack",`
-`       },`
-`       {`
-`         "label"         : "NAME_OF_STUDY_genomes",`
-`         "key"           : "Name_of_study Genomes",`
-`         "storeClass"    : "JBrowse/Store/SeqFeature/VCFTabix",`
-`         "urlTemplate"   : "/genomes/NAME_OF_STUDY_genomes/{refseq}/NAME_OF_STUDY_{refseq}.vcf.gz",`
-`         "tbiUrlTemplate": "/genomes/NAME_OF_STUDY_genomes/{refseq}/NAME_OF_STUDY_{refseq}.vcf.gz.tbi",`
-`         "type"          : "JBrowse/View/Track/HTMLVariants",`
-`         "noExport" : "true",`
-`       },`
-
+```
+{
+  "tracks" : [
+     {
+        "style" : {
+           "className" : "generic_parent",
+           "featureCss" : "background-color: #1400fa; height: 6px;",
+           "histCss" : "background-color: #1400fa;"
+        },
+        "hooks" : {
+           "modify" : "function(track, feat, elem) {\n    var fType = feat.get(\"Type\");\n    if (fType) {\n        elem.className = \"basic\";\n        switch (fType) {\n        case \"CDS\":\n        case \"thick\":\n            elem.style.height = \"10px\";\n            elem.style.marginTop = \"-3px\";\n            break;\n        case \"UTR\":\n        case \"thin\":\n            elem.style.height = \"6px\";\n            elem.style.marginTop = \"-1px\";\n            break;\n        }\n        elem.style.backgroundColor = \"#1400fa\";\n    }\n}\n"
+        },
+        "key" : "ucscGenePfam",
+        "urlTemplate" : "/ucschg19/tracks/ucscGenePfam/{refseq}/trackData.json",
+        "compress" : 0,
+        "label" : "ucscGenePfam",
+        "type" : "FeatureTrack",
+       },
+       {
+         "label"         : "NAME_OF_STUDY_genomes",
+         "key"           : "Name_of_study Genomes",
+         "storeClass"    : "JBrowse/Store/SeqFeature/VCFTabix",
+         "urlTemplate"   : "/genomes/NAME_OF_STUDY_genomes/{refseq}/NAME_OF_STUDY_{refseq}.vcf.gz",
+         "tbiUrlTemplate": "/genomes/NAME_OF_STUDY_genomes/{refseq}/NAME_OF_STUDY_{refseq}.vcf.gz.tbi",
+         "type"          : "JBrowse/View/Track/HTMLVariants",
+         "noExport" : "true",
+       },
+```
 Feature API and Feature Store API
 ---------------------------------
 
