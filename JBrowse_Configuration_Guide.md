@@ -1804,6 +1804,8 @@ Track metadata CSV:
 
 Note that the **label** for each track metadata row must correspond to the `label` in the track configuration for the track it describes.
 
+Hint to set track key from metadata: if a track has no `key` set in its track configuration, JBrowse will look for a `key` in its track metadata, and use that if it is present.
+
 ### Track metadata options
 
 trackMetadata.sources - array of metadata source objects
