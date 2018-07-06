@@ -2851,10 +2851,10 @@ Rendering high resolution screenshots using PhantomJS
 Using the command line tool phantomjs, you can produce a screenshot of JBrowse which includes high resolution canvas features. First get phantomJS and rasterize.js (http://phantomjs.org/screen-capture.html).
 
 Then produce the screenshot using the syntax `phantomjs rasterize.js <url> <output file> <dimensions> <zoom factor>`
-
-`phantomjs rasterize.js 'http://your.jbrowse/?loc=ctgA:1..10000&tracks=DNA,Genes' jbrowse.png '4800px*2600px' 4`
-`phantomjs rasterize.js 'http://your.jbrowse/?loc=ctgA:1..10000&tracks=DNA,Genes' jbrowse.pdf`
-
+```
+phantomjs rasterize.js 'http://your.jbrowse/?loc=ctgA:1..10000&tracks=DNA,Genes' jbrowse.png '4800px*2600px' 4
+phantomjs rasterize.js 'http://your.jbrowse/?loc=ctgA:1..10000&tracks=DNA,Genes' jbrowse.pdf
+```
 Caveats
 
 -   High resolution canvas features requires setting something like highResolutionMode=4 (match the zoom factor essentially). Reason being is that devicePixelRatio detection isn't supported so highResolutionMode=auto doesn't work.
@@ -2881,22 +2881,22 @@ Using `pageres`, which is a wrapper for PhantomJS, has some commands like --scal
 Install pageres-cli with "npm install -g pageres-cli" and install phantomjs as well. Then you can use arguments
 
 Examples:
-
-`pageres -d 5 "`[`http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0`](http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0)`" --filename=jbrowse_scale1 --scale=1  `
-`pageres -d 5 "`[`http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0`](http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0)`" --filename=jbrowse_scale2 --scale=2`
-`pageres -d 5 "`[`http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0`](http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0)`" --filename=jbrowse_scale4 --scale=4`
-
+```
+pageres -d 5 "http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0" --filename=jbrowse_scale1 --scale=1 
+`pageres -d 5 "http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0" --filename=jbrowse_scale2 --scale=2
+`pageres -d 5 http://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox&tracklist=0" --filename=jbrowse_scale4 --scale=4
+```
 These pageres commands using the --scale argument can upscale content to make high-res images automatically, but using highResolutionMode: 2 or similar is still recommended for canvasfeatures.
 
 ### Other links
 
 -   See WormBase.org's blog post about this topic <http://blog.wormbase.org/2016/02/10/creating-hi-res-screenshots-in-jbrowse/>
--   The service <http://phantomjscloud.com> can automate the this screenshot process from the cloud as well, for example by simply providing a jbrowse URL to their service. See [<https://phantomjscloud.com/api/browser/v2/a-demo-key-with-low-quota-per-ip-address/?request>={url:%22https://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox%26tracks=DNA%2CTranscript%2Cvolvox_microarray_bw_density%2Cvolvox_microarray_bw_xyplot%2Cvolvox-sorted-vcf%2Cvolvox-sorted_bam_coverage%2Cvolvox-sorted_bam%22,renderType:%22png%22,renderSettings:{zoomFactor:2,viewport:{width:3300,height:2000}}}] as an example, this generates the screenshot from jbrowse.org on the fly
+-   The service <http://phantomjscloud.com> can automate the this screenshot process from the cloud as well, for example by simply providing a jbrowse URL to their service. See <https://phantomjscloud.com/api/browser/v2/a-demo-key-with-low-quota-per-ip-address/?request={url:%22https://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox%26tracks=DNA%2CTranscript%2Cvolvox_microarray_bw_density%2Cvolvox_microarray_bw_xyplot%2Cvolvox-sorted-vcf%2Cvolvox-sorted_bam_coverage%2Cvolvox-sorted_bam%22,renderType:%22png%22,renderSettings:{zoomFactor:2,viewport:{width:3300,height:2000}}} as an example, this generates the screenshot from jbrowse.org on the fly
 -   Plugin for allowing easy screenshots based on phantomjscloud <https://github.com/bhofmei/jbplugin-screenshot>
 
 Example:
 
-[800px](/Image:ABLo6WJ.jpg "wikilink")
+![800px|center|thumb|Example image from phantomjs](http://gmod.org/mediawiki/images/thumb/5/50/ABLo6WJ.jpg/800px-ABLo6WJ.jpg)
 
 External Links
 ==============
