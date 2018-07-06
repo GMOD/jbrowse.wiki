@@ -2064,7 +2064,7 @@ In the database source name (dsn) argument, 'dbi:Pg' indicates that you are usin
 
 Here is a sample configuration file, usable with `biodb-to-json.pl` and `prepare-refseqs.pl`, with each line explained. Note that, in order for this config file to work, it would be necessary to remove the grey comments (since JSON does not support them). Also, notice that the config file is divided into two parts, a header section that contains information about the database, and a body section that contains information about the feature tracks.
 
-```
+```json
 {
   //This is the header. It contains information about the database.
 
