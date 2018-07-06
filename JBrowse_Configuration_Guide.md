@@ -2119,7 +2119,7 @@ Here is a sample configuration file, usable with `biodb-to-json.pl` and `prepare
       //urlTemplate is being used with a variable called "feature_id" defined
       //in extraData. In this way, different features in the same track can
       //be linked to different pages on FlyBase.
-      "urlTemplate": "http://flybase.org/cgi-bin/fbidq.html?{feature_id}",`
+      "urlTemplate": "http://flybase.org/cgi-bin/fbidq.html?{feature_id}",
 
       //extraData: same as in flatfile-to-json.pl.
       "extraData": {"feature_id": "sub {shift->attributes(\"load_id\");}"}
