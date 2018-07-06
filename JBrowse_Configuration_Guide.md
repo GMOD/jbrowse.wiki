@@ -2064,84 +2064,97 @@ In the database source name (dsn) argument, 'dbi:Pg' indicates that you are usin
 
 Here is a sample configuration file, usable with `biodb-to-json.pl` and `prepare-refseqs.pl`, with each line explained. Note that, in order for this config file to work, it would be necessary to remove the grey comments (since JSON does not support them). Also, notice that the config file is divided into two parts, a header section that contains information about the database, and a body section that contains information about the feature tracks.
 
-***FIXME***
-`{`
-`  `<span style="color:#888888">`This is the header. It contains information about the database.`</span>
-`   `<span style="color:#888888">`description: a brief textual description of the data source.`</span>
-`  "description": "D. melanogaster (release 5.37)",`
-`  `<span style="color:#888888">`db_adaptor: a perl module with methods for opening databases and extracting`
-`  information. This will normally be either Bio::DB::SeqFeature::Store,`
-`  Bio::DB::Das::Chado, or Bio::DB::GFF, but it can also be the name of any`
-`  other perl module that implements the Bio::SeqFeatureI interface.`</span>
-`  "db_adaptor": "Bio::DB::SeqFeature::Store",`
-`  `<span style="color:#888888">`db_args: arguments required to produce an instance of the db_adaptor. The`
-`  required arguments can be found by searching for the db_adaptor on the CPAN`
-`  website.`</span>
-`  "db_args": {`
-`              `<span style="color:#888888">`adaptor: With Bio::DB::SeqFeature::Store, a value of "memory"`
-`              for the adaptor indicates that the data is stored somewhere in`
-`              the file system. Alternatively, it might have been stored in a`
-`              database such as MySQL or BerkeleyDB.`</span>
-`              "-adaptor": "memory",`
-`              `<span style="color:#888888">`dir: given the "memory" argument for the adaptor, this is the`
-`              file system path to the location in memory where the data is`
-`              stored. Data will automatically be extracted from any *.gff`
-`              or *.gff3 files in this directory.`</span>
-`              "-dir": "/Users/stephen/Downloads/dmel_r5.37"`
-`            }, `
-`   `<span style="color:#888888">`This is the body. It contains information about the feature tracks.`</span>
-`   `<span style="color:#888888">`TRACK DEFAULTS: The default options for every track.`</span>
-`  "TRACK DEFAULTS": {`
-`    `<span style="color:#888888">`class: same as 'cssClass' in flatfile-to-json.pl.`</span>
-`    "class": "feature"`
-`  },`
-`  `<span style="color:#888888">`tracks: information about each individual track.`</span>
-`  "tracks": [`
-`    `<span style="color:#888888">`Information about the first track.`</span>
-`    {`
-`      `<span style="color:#888888">`track: same as 'tracklabel' in flatfile-to-json.pl.`</span>
-`      "track": "gene",`
-`      `<span style="color:#888888">`key: same meaning as in flatfile-to-json.pl.`</span>
-`      "key": "Gene Span",`
-`      `<span style="color:#888888">`feature: an array of the feature types that will be used for the track.`
-`      Similar to 'type' in flatfile-to-json.pl.`</span>
-`      "feature": ["gene"],`
-`      "class": "feature2",`
-`      `<span style="color:#888888">`urlTemplate: same meaning as in flatfile-to-json.pl. Note how `
-`      urlTemplate is being used with a variable called "feature_id" defined`
-`      in extraData. In this way, different features in the same track can`
-`      be linked to different pages on FlyBase.`</span>
-`      "urlTemplate": "http://flybase.org/cgi-bin/fbidq.html?{feature_id}",`
-`      `<span style="color:#888888">`extraData: same as in flatfile-to-json.pl.`</span>
-`      "extraData": {"feature_id": "sub {shift->attributes(\"load_id\");}"}`
-`    },`
-`    `<span style="color:#888888">`Information about the second track.`</span>
-`    {`
-`      "track": "mRNA",`
-`      "feature": ["mRNA"],`
-`      `<span style="color:#888888">`subfeatures: similar to 'getSubs' in flatfile-to-json.pl.`</span>
-`      "subfeatures": true,`
-`      "key": "mRNA",`
-`      "class": "transcript",`
-`      `<span style="color:#888888">`subfeature_classes: same as 'subfeatureClasses' in flatfile-to-json.pl.`</span>
-`      "subfeature_classes": {`
-`        "CDS": "transcript-CDS",`
-`        "five_prime_UTR": "transcript-five_prime_UTR",`
-`        "three_prime_UTR": "transcript-three_prime_UTR"`
-`      },`
-`      `<span style="color:#888888">`arrowheadClass: same meaning as in flatfile-to-json.pl.`</span>
-`      "arrowheadClass": "transcript-arrowhead",`
-`      `<span style="color:#888888">`clientConfig: same meaning as in flatfile-to-json.pl.`</span>
-`      "clientConfig": {`
-`        "histScale":5`
-`      },`
-`      "urlTemplate": "http://flybase.org/cgi-bin/fbidq.html?{feature_id}",`
-`      "extraData": {"feature_id": "sub {shift->attributes(\"load_id\");}"}`
-`    }`
-`  ]`
-`}`
-***FIXME***
+```
+{
+  //This is the header. It contains information about the database.
 
+  // description: a brief textual description of the data source.
+  "description": "D. melanogaster (release 5.37)",
+
+  //db_adaptor: a perl module with methods for opening databases and extracting
+  //information. This will normally be either Bio::DB::SeqFeature::Store,
+  //Bio::DB::Das::Chado, or Bio::DB::GFF, but it can also be the name of any
+  //other perl module that implements the Bio::SeqFeatureI interface.
+  "db_adaptor": "Bio::DB::SeqFeature::Store",
+
+  //db_args: arguments required to produce an instance of the db_adaptor. The
+  //required arguments can be found by searching for the db_adaptor on the CPAN
+  //website.
+  "db_args": {
+              //adaptor: With Bio::DB::SeqFeature::Store, a value of "memory"
+              //for the adaptor indicates that the data is stored somewhere in
+              //the file system. Alternatively, it might have been stored in a
+              //database such as MySQL or BerkeleyDB.
+              "-adaptor": "memory",
+
+              //dir: given the "memory" argument for the adaptor, this is the
+              //file system path to the location in memory where the data is
+              //stored. Data will automatically be extracted from any *.gff
+              //or *.gff3 files in this directory.
+              "-dir": "/Users/stephen/Downloads/dmel_r5.37"
+            }, 
+   //This is the body. It contains information about the feature tracks.
+   //TRACK DEFAULTS: The default options for every track.
+  "TRACK DEFAULTS": {
+
+    //class: same as 'cssClass' in flatfile-to-json.pl.
+    "class": "feature"
+  },
+  //tracks: information about each individual track.
+  "tracks": [
+    //Information about the first track.
+    {
+      //track: same as 'tracklabel' in flatfile-to-json.pl.
+      "track": "gene",
+
+      //key: same meaning as in flatfile-to-json.pl.
+      "key": "Gene Span",
+
+      //feature: an array of the feature types that will be used for the track.
+      //Similar to 'type' in flatfile-to-json.pl.
+      "feature": ["gene"],
+      "class": "feature2",
+
+      //urlTemplate: same meaning as in flatfile-to-json.pl. Note how 
+      //urlTemplate is being used with a variable called "feature_id" defined
+      //in extraData. In this way, different features in the same track can
+      //be linked to different pages on FlyBase.
+      "urlTemplate": "http://flybase.org/cgi-bin/fbidq.html?{feature_id}",`
+
+      //extraData: same as in flatfile-to-json.pl.
+      "extraData": {"feature_id": "sub {shift->attributes(\"load_id\");}"}
+    },
+
+    //Information about the second track.
+    {
+      "track": "mRNA",
+      "feature": ["mRNA"],
+
+      //subfeatures: similar to 'getSubs' in flatfile-to-json.pl.
+      "subfeatures": true,
+      "key": "mRNA",
+      "class": "transcript",
+
+      //subfeature_classes: same as 'subfeatureClasses' in flatfile-to-json.pl.
+      "subfeature_classes": {
+        "CDS": "transcript-CDS",
+        "five_prime_UTR": "transcript-five_prime_UTR",
+        "three_prime_UTR": "transcript-three_prime_UTR"
+      },
+
+      //arrowheadClass: same meaning as in flatfile-to-json.pl.
+      "arrowheadClass": "transcript-arrowhead",
+
+      //clientConfig: same meaning as in flatfile-to-json.pl.
+      "clientConfig": {
+        "histScale":5
+      },
+      "urlTemplate": "http://flybase.org/cgi-bin/fbidq.html?{feature_id}",
+      "extraData": {"feature_id": "sub {shift->attributes(\"load_id\");}"}
+    }
+  ]
+}
+```
 Configure a Loading Page
 ------------------------
 
