@@ -131,10 +131,10 @@ style.color = function(feature) {
 -   A "section" can be specified with square brackets, e.g. [trackMetadata] will create the config variable trackMetadata and the values in the section are added to it.
 -   Extra JSON values can be specified in the conf file using the syntax json:{...} (see [4](#customizing-right-click-context-menus "wikilink") for example)
 -   Very large .conf files (thousands of lines) files can take longer to parse than equivalent JSON
--   An array of values can be built up over multiple lines e.g.
+-   An array of values can be built up over multiple lines.  NOTE: A quirk of the format is that there cannot be more than 4 spaces before the + sign in each item. Example:
 
 ```
-    [trackMetadata]
+   [trackMetadata]
     sources =
        + data/mymeta.csv
        + data/more_meta.csv
@@ -479,7 +479,11 @@ Note: It is also easy to specify these methods in trackList.json format.
  "fmtDetailValue_Name": "function(name) { return '<a href=\"http://www.example.com?featurename='+name+'\">'+name+'</a>'; }"
 }
 ```
-Addendum: If the field has multiple values (e.g. multiple DBXrefs or GO terms), then the callback will receive an array as it's argument, and then you can also return an array which indicates that each element will be formatted inside its own \<div\>.
+Addendum: If the field has multiple values (e.g. multiple DBXrefs or GO terms), then the callback will receive an array as it's argument, and then you can also return an array which indicates that each element will be formatted inside its own \<div\>. In this case you will check that the input is an array, because it will also be called on the individual elements too. For example:
+```
+ "fmtDetailValue_links": "function(links) { if(Array.isArray(links)) { return links; } else return `<a href=\"${link}\">${link}</a>`; }"
+```
+This shows that you could, in essence, pre-process the array if you wanted, but the same callback is then called on the individual elements, so you handle both these cases.
 
 ### Additional customizations to the pop-up boxes
 
