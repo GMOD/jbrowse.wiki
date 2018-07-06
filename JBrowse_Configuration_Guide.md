@@ -2891,7 +2891,7 @@ These pageres commands using the --scale argument can upscale content to make hi
 ### Other links
 
 -   See WormBase.org's blog post about this topic <http://blog.wormbase.org/2016/02/10/creating-hi-res-screenshots-in-jbrowse/>
--   The service <http://phantomjscloud.com> can automate the this screenshot process from the cloud as well, for example by simply providing a jbrowse URL to their service. See <https://phantomjscloud.com/api/browser/v2/a-demo-key-with-low-quota-per-ip-address/?request={url:%22https://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox%26tracks=DNA%2CTranscript%2Cvolvox_microarray_bw_density%2Cvolvox_microarray_bw_xyplot%2Cvolvox-sorted-vcf%2Cvolvox-sorted_bam_coverage%2Cvolvox-sorted_bam%22,renderType:%22png%22,renderSettings:{zoomFactor:2,viewport:{width:3300,height:2000}}} as an example, this generates the screenshot from jbrowse.org on the fly
+-   The service <http://phantomjscloud.com> can automate the this screenshot process from the cloud as well, for example by simply providing a jbrowse URL to their service. See <https://phantomjscloud.com/api/browser/v2/a-demo-key-with-low-quota-per-ip-address/?request={url:%22https://jbrowse.org/code/JBrowse-1.11.6/?data=sample_data/json/volvox%26tracks=DNA%2CTranscript%2Cvolvox_microarray_bw_density%2Cvolvox_microarray_bw_xyplot%2Cvolvox-sorted-vcf%2Cvolvox-sorted_bam_coverage%2Cvolvox-sorted_bam%22,renderType:%22png%22,renderSettings:{zoomFactor:2,viewport:{width:3300,height:2000}}}> as an example, this generates the screenshot from jbrowse.org on the fly
 -   Plugin for allowing easy screenshots based on phantomjscloud <https://github.com/bhofmei/jbplugin-screenshot>
 
 Example:
@@ -2903,4 +2903,3 @@ External Links
 
 -   [JBrowse: A Next Generation Genome Browser](http://genome.cshlp.org/content/19/9/1630.full) paper
 
-[Category:JBrowse](/Category:JBrowse "wikilink")
