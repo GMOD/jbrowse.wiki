@@ -2775,31 +2775,31 @@ Data Format Specification: Fixed-Resolution Tiled Image Store
 JBrowse can display tracks composed of precalculated image tiles, stretching the tile images horizontally when necessary. The JBrowse Volvox example data has a wiggle data track that is converted to image tiles using the included `wig2png` program, but any sort of image tiles can be displayed if they are laid out in this format.
 
 The files for a tiled image track are structured by default like this:
-
-`  data/tracks/`<track_label>`/`<refseq_name>`/trackData.json`
-`  data/tracks/`<track_label>`/`<refseq_name>`/`<zoom_level_urlPrefix>`/`<index>`.png`
-`  ... (and so on, for many more PNG image files)`
-
+```
+  data/tracks/<track_label>/<refseq_name>/trackData.json
+  data/tracks/<track_label>/<refseq_name>/<zoom_level_urlPrefix>/<index>.png
+  ... (and so on, for many more PNG image files)
+```
 Where the PNG files are the image tiles themselves, and `trackData.json` contains metadata about the track in JSON format, including available zoom levels, the width and height of the image tiles, their base resolution (number of reference sequence base pairs per image tile), and statistics about the data (such as the global minimum and maximum of wiggle data).
 
 The structure of the trackData.json file is:
-
-`{`
-`  "tileWidth": 2000,            // width of all image tiles, in pixels`
-`  "stats" : {                   // any statistics about the data being represented`
-`      "global_min": 100,`
-`      "global_max": 899`
-`   },`
-`  "zoomLevels" : [              // array describing what resolution levels are available`
-`     {                          // in the precalculated image tiles`
-`        "urlPrefix" : "1/",`
-`        "height" : 100,`
-`        "basesPerTile" : 2000`
-`     },`
-`     ... (and so on, for zoom levels in order of decreasing resolution / increasing bases per tile )`
-`  ]`
-`}`
-
+```
+{
+  "tileWidth": 2000,            // width of all image tiles, in pixels
+  "stats" : {                   // any statistics about the data being represented
+      "global_min": 100,
+      "global_max": 899
+   },
+  "zoomLevels" : [              // array describing what resolution levels are available
+     {                          // in the precalculated image tiles
+        "urlPrefix" : "1/",
+        "height" : 100,
+        "basesPerTile" : 2000
+     },
+     ... (and so on, for zoom levels in order of decreasing resolution / increasing bases per tile )
+  ]
+}
+```
 To see a working example of this in action, see the contents of `sample_data/json/volvox/tracks/volvox_microarray.wig/ctgA` after the Volvox wiggle sample data has been formatted.
 
 The code for working with this tiled image format in JBrowse 1.3 is in `TiledImageStore/Fixed.js`.
@@ -2810,19 +2810,19 @@ Including external files and functions in trackList.json
 The trackList.json configuration format is limited when it comes to specifying callbacks, because functions can only be specified on a single line. However, you can create functions in an external .conf file that span multiple lines and include them in the trackList.json configuration easily. The functions should follow the guidelines specified in the .conf section [here](/#Text_Configuration_Format_.28.conf.29 "wikilink").
 
 Example: say there is a complex coloring function, so it is stored in a file called functions.conf in the data directory
-
-`# functions.conf`
-`customColor = function(feature) {`
-`    return feature.get("type")=="mRNA" ? "green" : "blue";`
-`    /* note the closing bracket should be spaced away from the leftmost column */`
-`  }`
-
+```
+# functions.conf
+customColor = function(feature) {
+    return feature.get("type")=="mRNA" ? "green" : "blue";
+    /* note the closing bracket should be spaced away from the leftmost column */
+  }
+```
 Then you can use this function in a particular track by referencing it with curly brackets, or "variable interpolation".
-
-`"style": {`
-`   "color":"{customColor}"`
-`}`
-
+```
+"style": {
+   "color":"{customColor}"
+}
+```
 Make sure to also include your functions.conf in the "trackList.json" (e.g. anywhere outside the "tracks": [ ... ] section of trackList.json), add
 
 ` "include": "functions.conf"`
@@ -2832,17 +2832,17 @@ Note that include can also be an array of multiple files
 `"include": ["functions1.conf","functions2.conf"]`
 
 In the above example, the callback parameters exactly match, so the interpolated function can just be dropped in place. Alternatively, if the callback parameters don't match, you can store the interpolated function in a variable and adjust the callback parameters appropriately.
-
-`"style": {`
-`  "color": "function(feature) { var f={customColor}; return f(feature); }"`
-`}`
-
+```
+"style": {
+  "color": "function(feature) { var f={customColor}; return f(feature); }"
+}
+```
 or shorthand
-
-`"style": {`
-`  "color": "function(feature) { return ({customColor})(feature); }"`
-`}`
-
+```
+"style": {
+  "color": "function(feature) { return ({customColor})(feature); }"
+}
+```
 See the general configuration section for details on the include command.
 
 Rendering high resolution screenshots using PhantomJS
@@ -2850,13 +2850,10 @@ Rendering high resolution screenshots using PhantomJS
 
 Using the command line tool phantomjs, you can produce a screenshot of JBrowse which includes high resolution canvas features. First get phantomJS and rasterize.js (http://phantomjs.org/screen-capture.html).
 
-Then produce the screenshot using the syntax "phantomjs rasterize.js <url>
+Then produce the screenshot using the syntax `phantomjs rasterize.js <url> <output file> <dimensions> <zoom factor>`
 
-<output file>
-<dimensions> <zoom factor>"
-
-`phantomjs rasterize.js '`[`http://your.jbrowse/?loc=ctgA:1`](http://your.jbrowse/?loc=ctgA:1)`..10000&tracks=DNA,Genes' jbrowse.png '4800px*2600px' 4`
-`phantomjs rasterize.js '`[`http://your.jbrowse/?loc=ctgA:1`](http://your.jbrowse/?loc=ctgA:1)`..10000&tracks=DNA,Genes' jbrowse.pdf`
+`phantomjs rasterize.js 'http://your.jbrowse/?loc=ctgA:1..10000&tracks=DNA,Genes' jbrowse.png '4800px*2600px' 4`
+`phantomjs rasterize.js 'http://your.jbrowse/?loc=ctgA:1..10000&tracks=DNA,Genes' jbrowse.pdf`
 
 Caveats
 
