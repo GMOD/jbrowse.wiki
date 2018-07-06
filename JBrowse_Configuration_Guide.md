@@ -2540,7 +2540,7 @@ Writing JBrowse Plugins
 The JBrowse plugin system allows users to write their own JavaScript classes and [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) modules to extend JBrowse in nearly any way imaginable. Just a few things that can be done by plugins:
 
 -   Add new data store adapters to allow JBrowse to read data from existing web services.
--   Add new track classes for custom track displays and behavior ([WebApollo](/WebApollo "wikilink") is one well-known plugin that does this).
+-   Add new track classes for custom track displays and behavior ([WebApollo](http://gmod.org/wiki/WebApollo) is one well-known plugin that does this).
 -   Add (or remove) options in the JBrowse dropdown menus.
 -   Add new types of track selectors.
 
@@ -2583,15 +2583,15 @@ return declare( JBrowsePlugin,
 ~~~~
 
 #### Example plugin directory contents
-
-`   plugins/MyPlugin/js`
-`   plugins/MyPlugin/js/main.js`
-`   plugins/MyPlugin/js/MyPlugin.profile.js`
-`   plugins/MyPlugin/css`
-`   plugins/MyPlugin/css/main.css`
-`   plugins/MyPlugin/img`
-`   plugins/MyPlugin/img/myimage.png`
-
+```
+   plugins/MyPlugin/js
+   plugins/MyPlugin/js/main.js
+   plugins/MyPlugin/js/MyPlugin.profile.js
+   plugins/MyPlugin/css
+   plugins/MyPlugin/css/main.css
+   plugins/MyPlugin/img
+   plugins/MyPlugin/img/myimage.png
+```
 The bin/new-plugin.pl will initialize a directory structure for you, e.g. run
 
 ` bin/new-plugin.pl MyPlugin`
@@ -2662,111 +2662,111 @@ For speed and memory efficiency, NCList JSON represents features as arrays inste
 Each feature is represented as an array of the form `[ class, data, data, ... ]`, where the `class` is an integer index into the store's `classes` array (more on that in the next section). Each of the elements in the `classes` array is an *array representation* that defines the meaning of each of the the elements in the feature array.
 
 An **array representation** specification is encoded in JSON as (comments added):
-
-`{`
-`  "attributes": [                   // array of attribute names for this representation`
-`     "AttributeNameForIndex1",`
-`     "AttributeNameForIndex2",`
-`     ...`
-`  ],`
-`  "isArrayAttr": {                  // list of which attributes are themselves arrays`
-`     "AttributeNameForIndexN": 1,`
-`     ...`
-`  }`
-`}`
-
+```
+{
+  "attributes": [                   // array of attribute names for this representation
+     "AttributeNameForIndex1",
+     "AttributeNameForIndex2",
+     ...
+  ],
+  "isArrayAttr": {                  // list of which attributes are themselves arrays
+     "AttributeNameForIndexN": 1,
+     ...
+  }
+}
+```
 ### Lazy Nested-Containment Lists (`LazyNCList`)
 
 A JBrowse LazyNCList is a nested containment list tree structure stored as one JSON file that contains the root node of the tree, plus zero or more "lazy" JSON files that contain subtrees of the main tree. These subtree files are lazily fetched: that is, they are only fetched by JBrowse when they are needed to display a certain genomic region.
 
 On disk, the files in an LazyNCList feature store look like this:
-
-` # stats, metadata, and nclist root node`
-` data/tracks/`<track_label>`/`<refseq_name>`/trackData.json`
-` # lazily-loaded nclist subtrees`
-` data/tracks/`<track_label>`/`<refseq_name>`/lf-`<chunk_number>`.json`
-` # precalculated feature densities`
-` data/tracks/`<track_label>`/`<refseq_name>`/hist-`<bin_size>`.json`
-` ...`
-
+```
+ # stats, metadata, and nclist root node
+ data/tracks/<track_label>/<refseq_name>/trackData.json
+ # lazily-loaded nclist subtrees
+ data/tracks/<track_label>/<refseq_name>/lf-<chunk_number>.json
+ # precalculated feature densities
+ data/tracks/<track_label>/<refseq_name>/hist-<bin_size>.json
+ ...`
+```
 Where the `trackData.json` file is formatted as (comments added):
-
-`{`
-`   "featureCount" : 4293,          // total number of features in this store`
-`   "histograms" : {                // information about precalculated feature-frequency histograms`
-`      "meta" : [`
-`         {                         // description of each available bin-size for precalculated feature frequencies`
-`            "basesPerBin" : "100000",`
-`            "arrayParams" : {`
-`               "length" : 904,`
-`               "chunkSize" : 10000,`
-`               "urlTemplate" : "hist-100000-{Chunk}.json"`
-`            }`
-`         },`
-`         ...                       // and so on for each bin size`
-`      ],`
-`      "stats" : [`
-`         {                           // stats about each precalculated set of binned feature frequencies`
-`           "basesPerBin" : "100000", // bin size in bp`
-`           "max" : 51,               // max features per bin`
-`           "mean" : 4.93030973451327 // mean features per bin`
-`         },`
-`         ...`
-`      ]`
-`   },`
-`   "intervals" : {`
-`      "classes" : [                // classes: array representations used in this feature data (see ArrayRepr section above)`
-`         {`
-`            "isArrayAttr" : {`
-`               "Subfeatures" : 1`
-`            },`
-`            "attributes" : [`
-`               "Start",`
-`               "End",`
-`               "Strand",`
-`               "Source",`
-`               "Phase",`
-`               "Type",`
-`               "Id",`
-`               "Name",`
-`               "Subfeatures"`
-`            ]`
-`         },`
-`         ...`
-`         {                        // the last arrayrepr class is the "lazyClass": fake features that point to other files`
-`            "isArrayAttr" : {`
-`               "Sublist" : 1`
-`            },`
-`            "attributes" : [`
-`               "Start",`
-`               "End",`
-`               "Chunk"`
-`            ]`
-`         }`
-`      ],`
-`      "nclist" : [`
-`         [`
-`            2,                    // arrayrepr class 2`
-`            12962,                // "Start" minimum coord of features in this subtree`
-`            221730,               // "End"   maximum coord of features in this subtree`
-`            1                     // "Chunk" (indicates this subtree is in lf-1.json)`
-`         ],`
-`         [`
-`            2,                    // arrayrepr class 2`
-`            220579,               // "Start" minimum coord of features in this subtree`
-`            454457,               // "End"   maximum coord of features in this subtree`
-`            2                     // "Chunk" (indicates this subtree is in lf-2.json)`
-`         ],`
-`         ...`
-`      ],`
-`      "lazyClass" : 2,            // index of arrayrepr class that points to a subtree`
-`      "maxEnd" : 90303842,               // maximum coordinate of features in this store`
-`      "urlTemplate" : "lf-{Chunk}.json", // format for lazily-fetched subtree files`
-`      "minStart" : 12962                 // minimum coordinate of features in this store`
-`   },`
-`   "formatVersion" : 1`
-`}`
-
+```
+{
+   "featureCount" : 4293,          // total number of features in this store
+   "histograms" : {                // information about precalculated feature-frequency histograms
+      "meta" : [
+         {                         // description of each available bin-size for precalculated feature frequencies
+            "basesPerBin" : "100000",
+            "arrayParams" : {
+               "length" : 904,
+               "chunkSize" : 10000,
+               "urlTemplate" : "hist-100000-{Chunk}.json"
+            }
+         },
+         ...                       // and so on for each bin size
+      ],
+      "stats" : [
+         {                           // stats about each precalculated set of binned feature frequencies
+           "basesPerBin" : "100000", // bin size in bp
+           "max" : 51,               // max features per bin
+           "mean" : 4.93030973451327 // mean features per bin
+         },
+         ...
+      ]
+   },
+   "intervals" : {
+      "classes" : [                // classes: array representations used in this feature data (see ArrayRepr section above)
+         {
+            "isArrayAttr" : {
+               "Subfeatures" : 1
+            },
+            "attributes" : [
+               "Start",
+               "End",
+               "Strand",
+               "Source",
+               "Phase",
+               "Type",
+               "Id",
+               "Name",
+               "Subfeatures"
+            ]
+         },
+         ...
+         {                        // the last arrayrepr class is the "lazyClass": fake features that point to other files
+            "isArrayAttr" : {
+               "Sublist" : 1
+            },
+            "attributes" : [
+               "Start",
+               "End",
+               "Chunk"
+            ]
+         }
+      ],
+      "nclist" : [
+         [
+            2,                    // arrayrepr class 2
+            12962,                // "Start" minimum coord of features in this subtree
+            221730,               // "End"   maximum coord of features in this subtree
+            1                     // "Chunk" (indicates this subtree is in lf-1.json)
+         ],
+         [
+            2,                    // arrayrepr class 2
+            220579,               // "Start" minimum coord of features in this subtree
+            454457,               // "End"   maximum coord of features in this subtree
+            2                     // "Chunk" (indicates this subtree is in lf-2.json)
+         ],
+         ...
+      ],
+      "lazyClass" : 2,            // index of arrayrepr class that points to a subtree
+      "maxEnd" : 90303842,               // maximum coordinate of features in this store
+      "urlTemplate" : "lf-{Chunk}.json", // format for lazily-fetched subtree files
+      "minStart" : 12962                 // minimum coordinate of features in this store
+   },
+   "formatVersion" : 1
+}
+```
 Data Format Specification: Fixed-Resolution Tiled Image Store
 -------------------------------------------------------------
 
