@@ -777,9 +777,9 @@ Here is an example feature callback, in context in the trackList.json file, that
 Alignment Tracks (BAM)
 ======================
 
-JBrowse has several track types that are designed for displaying alignment data, particularly from BAM files. BAM files used with JBrowse must be compressed and sorted by leftmost coordinate.
+JBrowse has several track types that are designed for displaying alignment data, particularly from BAM and CRAM files. BAM and CRAM files used with JBrowse must be compressed and sorted by leftmost coordinate.
 
-The JBrowse BAM parsing library makes extensive use of code from [BioDalliance](http://www.biodalliance.org/).
+The JBrowse BAM parsing library makes extensive use of code from [BioDalliance](http://www.biodalliance.org/), while the CRAM support is based on the `@gmod/cram` npm module.
 
 Alignments2
 -----------
