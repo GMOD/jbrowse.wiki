@@ -774,7 +774,7 @@ Here is an example feature callback, in context in the trackList.json file, that
       },
 ~~~~
 
-Alignment Tracks (BAM)
+Alignment Tracks (BAM and CRAM)
 ======================
 
 JBrowse has several track types that are designed for displaying alignment data, particularly from BAM and CRAM files. BAM and CRAM files used with JBrowse must be compressed and sorted by leftmost coordinate.
@@ -805,10 +805,11 @@ The most basic track configuration in trackList.json format is
 {
   "label": "alignments",
   "urlTemplate": "FM.01.new.sorted.chr11.bam",
-  "type": "Alignments2"
+  "type": "Alignments2",
+   "storeClass": "JBrowse/Store/SeqFeature/BAM"
 }
 ```
-Note that this uses several tricks, including automatically inferring track type to be JBrowse/View/Track/Alignments2 from just saying Alignments2 (it could have also said "type": "JBrowse/View/Track/Alignments2", and it also infers the storeClass to be JBrowse/Store/SeqFeature/BAM. You can use "storeClass": "JBrowse/Store/SeqFeature/BAM" for completeness. Not all track types infer the storeClass.
+Note that this uses several tricks, including automatically inferring track type to be JBrowse/View/Track/Alignments2 from just saying Alignments2 (it could have also said "type": "JBrowse/View/Track/Alignments2", and it also defaults to using the storeClass JBrowse/Store/SeqFeature/BAM, which reads BAM files. You can explicitly specify `"storeClass": "JBrowse/Store/SeqFeature/BAM"` for completeness. Not all track types infer the storeClass.
 
 List of configuration options:
 
