@@ -56,7 +56,7 @@ Then you can clear out your users locallib with `rm -rf ~/.cpanm` and re-run set
 Upgrading an Existing JBrowse
 -----------------------------
 
-To upgrade an existing JBrowse (1.3.0 or later) to the latest version, simply move its data directory (and `jbrowse_conf.json` if you are using it) into the directory of a newer JBrowse, and the new JBrowse will display that data.
+To upgrade an existing JBrowse (1.3.0 or later) to the latest version, simply move its data directory (and `jbrowse.conf` or `jbrowse_conf.json` if you are using it) into the directory of a newer JBrowse (and with v1.13.0 or later also run `setup.sh` after each modification of `jbrowse.conf` or `jbrowse_conf.json` in case you use any plugins), and the new JBrowse will display that data.
 
 To upgrade a 1.2.x JBrowse, copy its data directory into the new JBrowse directory, and point your browser at compat_121.html in the new JBrowse directory, instead of index.html. Or, if desired, you could simply overwrite index.html with compat_121.html.
 
